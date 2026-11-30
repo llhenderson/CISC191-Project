@@ -4,5 +4,6 @@
 /**
  * 
  */
-module AsteroidHunter {
-}
+//module AsteroidHunter {
+ //   requires java.desktop;
+//}

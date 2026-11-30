@@ -4,7 +4,7 @@ import java.util.HashMap;
 public class PlayerShip extends AsteroidHunterShip
 {
 	private Player player;
-	private HashMap<String, Integer> health;
+	private HashMap<String, Double> health = new HashMap<String, Double>();
 	private final int tileSize = 32;
 	private int startX = 10 * tileSize;
 	private int startY = 3 * tileSize;
@@ -12,7 +12,7 @@ public class PlayerShip extends AsteroidHunterShip
 	public PlayerShip(Player initPlayer, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
-		health.put("Health", 100);
+		health.put("Health", 100.0);
 		this.player = initPlayer;
 	}
 
@@ -62,8 +62,8 @@ public class PlayerShip extends AsteroidHunterShip
 		if (collision(this, asteroid))
 		{
 			// Update health of PlayerShip
-			int currentHealth = health.get("Health");
-			int newHealth = currentHealth - 20;
+			double currentHealth = health.get("Health");
+			double newHealth = currentHealth - 20;
 			health.put("Health", newHealth);
 
 			// Cease PlayerShip movements
@@ -78,8 +78,8 @@ public class PlayerShip extends AsteroidHunterShip
 			if (player.isDefeated())
 			{
 				// Update health of PlayerShip
-				int currentHealth = health.get("Health");
-				int newHealth = currentHealth - 10;
+				double currentHealth = health.get("Health");
+				double newHealth = currentHealth - 10;
 				health.put("Health", newHealth);
 			}
 		}

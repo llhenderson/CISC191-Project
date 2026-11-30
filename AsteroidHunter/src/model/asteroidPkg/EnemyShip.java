@@ -82,7 +82,7 @@ public class EnemyShip extends AsteroidHunterShip
 			Astar.Pair enemyPair = new Astar.Pair(this.x_position, this.y_position);
 			Astar.Pair targetPair = new Astar.Pair(targetShip.x_position, targetShip.y_position);
 		
-			// Return current direction of EnemyShip
+			// Return current direction EnemyShip must be
 			char currentDir = Astar.aStarAlgo(map, enemyPair, targetPair);
 			
 			updateDirection(currentDir);
