@@ -1,5 +1,6 @@
 import java.awt.Image;
 import java.util.HashMap;
+import java.util.HashSet;
 
 public class PlayerShip extends AsteroidHunterShip
 {
@@ -51,7 +52,7 @@ public class PlayerShip extends AsteroidHunterShip
 		}
 	}
 
-	public void updateDirection(char direction, Asteroid asteroid, EnemyShip enemy)
+	public void updateDirection(char direction, Asteroid asteroids, EnemyShip enemy)
 	{
 		char prevDirection = this.direction;
 
@@ -59,7 +60,7 @@ public class PlayerShip extends AsteroidHunterShip
 		updateVelocity();
 		this.x_position += this.velocityX;
 		this.y_position += this.velocityY;
-		if (collision(this, asteroid))
+		if (collision(this, asteroids))
 		{
 			// Update health of PlayerShip
 			double currentHealth = health.get("Health");
