@@ -109,7 +109,16 @@ public class Battle extends JFrame{
             JButton move1Button = new JButton(move1.getName());
             move1Button.addActionListener(e-> {
                 player.attack(enemy,move1);
+
                 enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                if(enemy.getStats().get("Health") <= 0){
+                    //add center panel explaining win 
+                    //change background panel to asteroid belt.
+                } else {
+                    // enemy attack
+                    enemy.attack(player,enemy.choose_move(player,enemy));
+                }
+                playerHP.setValue(player.getStats().get("Health").intValue());
                 //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
             });
     
@@ -118,16 +127,58 @@ public class Battle extends JFrame{
         if(player.getMoveSet().length ==2){
             Attacks move2 = player.getMoveSet()[1];
             JButton move2Button = new JButton(move2.getName());
+            move2Button.addActionListener(e-> {
+                player.attack(enemy,move2);
+
+                enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                if(enemy.getStats().get("Health") <= 0){
+                    //add center panel explaining win 
+                    //change background panel to asteroid belt.
+                } else {
+                    // enemy attack
+                    enemy.attack(player,enemy.choose_move(player,enemy));
+                }
+                playerHP.setValue(player.getStats().get("Health").intValue());
+                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
+            });
             moves.add(move2Button);
         }
         if(player.getMoveSet().length ==3){
             Attacks move3 = player.getMoveSet()[0];
             JButton move3Button = new JButton(move3.getName());
+            move3Button.addActionListener(e-> {
+                player.attack(enemy,move3);
+
+                enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                if(enemy.getStats().get("Health") <= 0){
+                    //add center panel explaining win 
+                    //change background panel to asteroid belt.
+                } else {
+                    // enemy attack
+                    enemy.attack(player,enemy.choose_move(player,enemy));
+                }
+                playerHP.setValue(player.getStats().get("Health").intValue());
+                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
+            });
             moves.add(move3Button);
         }
         if(player.getMoveSet().length ==4){
             Attacks move4 = player.getMoveSet()[0];
             JButton move4Button = new JButton(move4.getName());
+            move4Button.addActionListener(e-> {
+                player.attack(enemy,move4);
+
+                enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                if(enemy.getStats().get("Health") <= 0){
+                    //add center panel explaining win 
+                    //change background panel to asteroid belt.
+                } else {
+                    // enemy attack
+                    enemy.attack(player,enemy.choose_move(player,enemy));
+                }
+                playerHP.setValue(player.getStats().get("Health").intValue());
+                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
+            });
             moves.add(move4Button);
         }
 

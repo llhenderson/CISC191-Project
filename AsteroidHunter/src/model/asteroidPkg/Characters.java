@@ -1,6 +1,5 @@
-
 import java.util.HashMap;
-
+import java.util.Random;
 public abstract class Characters {
     private String name;
     public Attacks[] moveSet;
@@ -10,8 +9,7 @@ public abstract class Characters {
         this.name = name;
         this.moveSet = moveSet;
         this.stats = stats;
-        //Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"));
-        //moveSet.push(attack);
+
     }
     //Primarily for Player class.
     public Characters(){        
@@ -21,16 +19,24 @@ public abstract class Characters {
                 put("Power", .75);
             }
         };
-        Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"));
+        Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"),.5);
         this.moveSet = new Attacks[] {attack};
 
     }
     public void takeDamage(double damage) {
         stats.put("Health",stats.get("Health") - damage);
     }
-    // public void attack(Characters target) {
-    //     target.takeDamage(this.attack.getDamage());
-    // }
+    public double calculateDamage(Attacks attack){
+        //random number generator
+        //if random number is greater than critProbability then the damage is greater.
+        Random random = new Random();
+        double number = random.nextDouble();
+        if(number >= attack.getCritProbability()){
+            return attack.getDamage() * 1.3;
+        } else {
+            return attack.getDamage();
+        }
+    }
     public String getName() {
         return name;
     }
