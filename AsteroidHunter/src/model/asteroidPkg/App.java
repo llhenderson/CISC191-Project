@@ -19,8 +19,10 @@ public class App {
 		
 		SwingUtilities.invokeLater(() -> {
 			// Used to test certain panels
-			new Battle(new Player(),new EnemyCombatant()).setVisible(true);
-            new BackgroundFrame("../resources/Battle.png",true, new Player()).setVisible(true);
+			EnemyCombatant enemy = new EnemyCombatant();
+			enemy.addAttack(new Attacks("Laser Blast",20.0,.3));
+			new Battle(new Player(),enemy).setVisible(true);
+            //new BackgroundFrame("../resources/Space.png",false, new Player()).setVisible(true);
         });
 	}
 

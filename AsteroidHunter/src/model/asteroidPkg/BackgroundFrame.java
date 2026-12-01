@@ -30,8 +30,7 @@ public class BackgroundFrame extends JFrame {
         if(!battle){
 
         Map gamePanel = new Map();
-        backgroundPanel.setOpaque(false);
-
+        gamePanel.setOpaque(false);
         backgroundPanel.add(gamePanel, BorderLayout.CENTER);
         setContentPane(backgroundPanel);
         setLocationRelativeTo(null);
