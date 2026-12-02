@@ -104,8 +104,8 @@ public class Battle extends JFrame{
         //gbc2.gridx = 1;
         //gbc2.gridy = 0;
 
-        if(player.getMoveSet().length ==1){
-            Attacks move1 = player.getMoveSet()[0];
+        if(player.getMoveSet().size() ==1){
+            Attacks move1 = player.getMoveSet().get(0);
             JButton move1Button = new JButton(move1.getName());
             move1Button.addActionListener(e-> {
                 player.attack(enemy,move1);
@@ -124,8 +124,8 @@ public class Battle extends JFrame{
     
             moves.add(move1Button);
         }
-        if(player.getMoveSet().length ==2){
-            Attacks move2 = player.getMoveSet()[1];
+        if(player.getMoveSet().size() ==2){
+            Attacks move2 = player.getMoveSet().get(1);
             JButton move2Button = new JButton(move2.getName());
             move2Button.addActionListener(e-> {
                 player.attack(enemy,move2);
@@ -143,8 +143,8 @@ public class Battle extends JFrame{
             });
             moves.add(move2Button);
         }
-        if(player.getMoveSet().length ==3){
-            Attacks move3 = player.getMoveSet()[0];
+        if(player.getMoveSet().size() ==3){
+            Attacks move3 = player.getMoveSet().get(2);
             JButton move3Button = new JButton(move3.getName());
             move3Button.addActionListener(e-> {
                 player.attack(enemy,move3);
@@ -162,8 +162,8 @@ public class Battle extends JFrame{
             });
             moves.add(move3Button);
         }
-        if(player.getMoveSet().length ==4){
-            Attacks move4 = player.getMoveSet()[0];
+        if(player.getMoveSet().size() ==4){
+            Attacks move4 = player.getMoveSet().get(3);
             JButton move4Button = new JButton(move4.getName());
             move4Button.addActionListener(e-> {
                 player.attack(enemy,move4);

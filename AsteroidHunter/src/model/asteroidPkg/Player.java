@@ -1,13 +1,20 @@
 
 import java.util.HashMap;
-
+import java.util.ArrayList;
 public class Player extends Characters {
     private HashMap<Block, Integer> items;
     public Player() {
 
         super();
     }
+<<<<<<< HEAD
     public Player(String name, Attacks[] moveset, HashMap<String, Double> stats, HashMap<Block, Integer> items) {
+=======
+    public Player(Player other){
+        super();
+    }
+    public Player(String name, ArrayList<Attacks> moveset, HashMap<String, Double> stats, HashMap<String, Integer> items) {
+>>>>>>> 16028323e980f81edd4ad16bdb4bd0987c028b48
         super(name,moveset,new HashMap<String, Double>(){
             {
                 put("Health", 100.0);
