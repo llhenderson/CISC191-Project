@@ -2,5 +2,5 @@
     "java.project.sourcePaths": [
         "src/model/asteroidPkg"
     ],
-    "java.project.referencedLibraries": []
+    "java.project.referencedLibraries": [],
 }

@@ -1,8 +1,8 @@
 import java.awt.Image;
 
 public class Block {
-        int x;
-		int y;
+        int x_position;
+		int y_position;
 		int width;
 		int height;
 		Image image;
@@ -14,8 +14,8 @@ public class Block {
 		
 		Block(Image image, int x, int y, int width, int height){
 			this.image = image;
-			this.x = x;
-			this.y = y;
+			this.x_position = x;
+			this.y_position = y;
 			this.height = height;
 			this.width = width;
 			this.startX = x;

@@ -5,21 +5,28 @@ import java.util.HashSet;
 public class PlayerShip extends AsteroidHunterShip
 {
 	private Player player;
-	private HashMap<String, Double> health = new HashMap<String, Double>();
+	private HashMap<String, Integer> health = new HashMap<String, Integer>();
 	private final int tileSize = 32;
-	private int startX = 10 * tileSize;
-	private int startY = 3 * tileSize;
+	private int startX;
+	private int startY;
 	
 	public PlayerShip(Player initPlayer, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
-		health.put("Health", 100.0);
+		health.put("Health", 100);
 		this.player = initPlayer;
+		this.startX = initXPos;
+		this.startY = initYPos;
 	}
 
 	public Player getPlayer()
 	{
 		return this.player;
+	}
+
+	public int getHealth()
+	{
+		return this.health.get("Health");
 	}
 	
 	public void move()
@@ -33,57 +40,82 @@ public class PlayerShip extends AsteroidHunterShip
 		if (this.direction == 'U')
 		{
 			this.velocityX = 0;
-			this.velocityY = -tileSize / 4;
+			this.velocityY = -tileSize / 12;
 		}
 		else if (this.direction == 'D')
 		{
 			this.velocityX = 0;
-			this.velocityY = tileSize / 4; 
+			this.velocityY = tileSize / 12; 
 		}
 		else if (this.direction == 'L')
 		{
-			this.velocityX = -tileSize / 4;
+			this.velocityX = -tileSize / 12;
 			this.velocityY = 0;
 		}
 		else if (this.direction == 'R')
 		{
-			this.velocityX = tileSize / 4;
+			this.velocityX = tileSize / 12;
 			this.velocityY = 0;
 		}
 	}
 
-	public void updateDirection(char direction, Asteroid asteroids, EnemyShip enemy)
+	public void updateDirection(char direction, HashSet<Block> asteroids, HashSet<Block> healthItems)
 	{
-		char prevDirection = this.direction;
-
 		this.direction = direction;
 		updateVelocity();
-		this.x_position += this.velocityX;
-		this.y_position += this.velocityY;
-		if (collision(this, asteroids))
+		move();
+		for (Block asteroid : asteroids) 
 		{
-			// Update health of PlayerShip
-			double currentHealth = health.get("Health");
-			double newHealth = currentHealth - 20;
-			health.put("Health", newHealth);
-
-			// Cease PlayerShip movements
-			this.x_position -= this.velocityX;
-			this.y_position -= this.velocityY;
-			this.direction = prevDirection;
-			updateVelocity();
-		}
-		if (enemyEncounter(enemy))
-		{
-			// initiate battle
-			if (player.isDefeated())
+			if (collision(this, asteroid))
 			{
 				// Update health of PlayerShip
-				double currentHealth = health.get("Health");
-				double newHealth = currentHealth - 10;
-				health.put("Health", newHealth);
+				int currentHealth = this.getHealth();
+				int newHealth = currentHealth - 20;
+				this.health.put("Health", newHealth);
+				if (newHealth == 0)
+				{
+					reset();
+				}
+
+				// Cease PlayerShip movements
+				if (this.direction == 'U') {
+					this.y_position -= this.velocityY - tileSize;
+				}
+				else if (this.direction == 'D') {
+					this.y_position -= this.velocityY + tileSize;
+				}
+				else if (this.direction == 'L') {
+					this.x_position -= this.velocityX - tileSize;
+				}
+				else if (this.direction == 'R') {
+					this.x_position -= this.velocityX + tileSize;
+				}
+
+				break;
 			}
 		}
+		Block itemCollected = null;
+		for (Block healthItem : healthItems) 
+		{
+			if (collision(this, healthItem))
+			{
+				itemCollected = healthItem;
+				this.pickupItem(itemCollected);
+			}
+		}
+		healthItems.remove(itemCollected);
+		
+		// if (enemyEncounter(enemy))
+		// {
+		// 	// initiate battle
+		// 	if (player.isDefeated())
+		// 	{
+		// 		// Update health of PlayerShip
+		// 		double currentHealth = health.get("Health");
+		// 		double newHealth = currentHealth - 10;
+		// 		health.put("Health", newHealth);
+		// 	}
+		// }
 	}
 
 	public boolean enemyEncounter(EnemyShip enemy)
@@ -94,21 +126,22 @@ public class PlayerShip extends AsteroidHunterShip
 			   this.y_position + this.height > enemy.y_position;
 	}
 
-	public boolean collision(Block a, Asteroid asteroid)
+	public boolean collision(Block a, Block asteroid)
 	{
-		return a.x < asteroid.x + asteroid.width &&
-			   a.x + a.width > asteroid.x &&
-			   a.y < asteroid.y + asteroid.height &&
-			   a.y + a.height > asteroid.y;
+		return a.x_position < asteroid.x_position + asteroid.width &&
+			   a.x_position + a.width > asteroid.x_position &&
+			   a.y_position < asteroid.y_position + asteroid.height &&
+			   a.y_position + a.height > asteroid.y_position;
 	}
 
 	public void reset()
 	{
+		this.health.put("Health", 100);
 		this.x_position = startX; 
-		this.y_position = startY; 
+		this.y_position = startY;
 	}
 
-	public void pickupItem(String gameItem)
+	public void pickupItem(Block gameItem)
 	{
 		player.pickupItem(gameItem);
 	}

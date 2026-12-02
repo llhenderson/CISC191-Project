@@ -7,11 +7,13 @@ public class EnemyShip extends AsteroidHunterShip
 	private int startX = 200; // xPos of asteroid
 	private int startY = 200; // yPos of asteroid
 	private final int tileSize = 32;
+	public boolean visible = false;
 	
-	public EnemyShip(ArrayList<EnemyCombatant> initEnemies, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
+	public EnemyShip(ArrayList<EnemyCombatant> initEnemies, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
 		this.enemies = initEnemies;
+		this.visible = initVisible;
 	}
 
 	public ArrayList<EnemyCombatant> getEnemies()
@@ -77,8 +79,13 @@ public class EnemyShip extends AsteroidHunterShip
 
 	public void chasePlayerShip(int map[][], PlayerShip targetShip)
 	{
+		if (isDefeated(targetShip))
+		{
+			return;
+		}
 		while (!playerEncounter(targetShip) || Math.abs(targetShip.x_position - this.x_position) < 7 && Math.abs(targetShip.y_position - this.y_position) < 7)
 		{
+			this.visible = true;
 			Astar.Pair enemyPair = new Astar.Pair(this.x_position, this.y_position);
 			Astar.Pair targetPair = new Astar.Pair(targetShip.x_position, targetShip.y_position);
 		
@@ -87,17 +94,19 @@ public class EnemyShip extends AsteroidHunterShip
 			
 			updateDirection(currentDir);
 		}
+		this.visible = false;
 		if (playerEncounter(targetShip))
 		{
 			// initiate battle
 		}
 	}
 
-	public boolean isDefeated(Player target)
+	public boolean isDefeated(PlayerShip target)
 	{
 		reset();
+		this.visible = false;
 		// Make enemyShip image disappear from screen
 		// Make enemyShip explode and leave debris or make it explode and fade away
-		return false;
+		return true;
 	}
 }

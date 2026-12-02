@@ -2,12 +2,8 @@ import java.awt.Image;
 
 public abstract class AsteroidHunterShip extends Block
 {
-	protected int x_position = 0;
-	protected int y_position = 0;
-	protected int velocityX = 0;
-	protected int velocityY = 0;
-	protected int width = 0;
-	protected int height = 0;
+	protected int velocityX;
+	protected int velocityY;
 	protected char direction;
 
 	public AsteroidHunterShip(Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
