@@ -1,14 +1,13 @@
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
-import java.util.ArrayList;
-import javax.swing.JLabel;
 public abstract class Characters {
     private String name;
     private ArrayList<Attacks> moveSet;
     private HashMap<String, Double> stats;
-    private HashMap<String, Integer> items;
+    private HashMap<Block, Integer> items;
     //Basic attack for all characters.
-    public Characters(String name, ArrayList<Attacks> moveSet, HashMap<String, Double> stats, HashMap<String, Integer> items){
+    public Characters(String name, ArrayList<Attacks> moveSet, HashMap<String, Double> stats, HashMap<Block, Integer> items,int level){
         this.name = name;
         this.moveSet = moveSet;
         this.stats = stats;
@@ -26,33 +25,64 @@ public abstract class Characters {
             {
                 put("Health", 100.0);
                 put("Power", .75);
+                put("Defense", .75);
+                put("level",1.0);
+                put("Experience",0.0);
             }
         };
-        this.items = new HashMap<String, Integer>();
+        this.items = new HashMap<>();
+        
         Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"),.5);
-        this.moveSet = new ArrayList<Attacks>();
+        this.moveSet = new ArrayList<>();
         this.moveSet.add(attack);
 
     }
-    public void addItem(String itemName){
-        if(items.containsKey(itemName)){
-            items.put(itemName,items.get(itemName) +1);
+    public void addItem(Block item){
+        if(items.containsKey(item)){
+            items.put(item,items.get(item) +1);
         } else {
-            items.put(itemName,1);
+            items.put(item,1);
         }
     }
-    public void useItem(String itemName){
-        if(items.containsKey(itemName) && items.get(itemName) > 0){
+    public int getLevel() {
+        return stats.get("level").intValue();
+    }
+    public void levelUp() {
+        stats.put("level",stats.get("level") + 1);
+        stats.put("Health",stats.get("Health") + 10);
+        stats.put("Power",stats.get("Power") + .1);
+        stats.put("Defense",stats.get("Defense") + .1);
+    }
+
+    public void gainExperience(double experience) {
+        stats.put("Experience",stats.get("Experience") + experience);
+        if(stats.get("Experience") >= 100) {
+            levelUp();
+            stats.put("Experience",stats.get("Experience") - 100);
+        }
+    }
+    // This is used for the player in battle
+    // public void addItem(String itemName){
+    //     if(items.containsKey(itemName)){
+    //         items.put(itemName,items.get(itemName) +1);
+    //     } else {
+    //         items.put(itemName,1);
+    //     }
+    // }
+    public void useItem(Block item){
+        if(items.containsKey(item) && items.get(item) > 0){
             getStats().put("Health",getStats().get("Health") + 30);
-            items.put(itemName,items.get(itemName) -1);
+            items.put(item,items.get(item) -1);
         }
     }
     public void addAttack(Attacks attack){
         moveSet.add(attack);
     }
+
     public void takeDamage(double damage) {
-        stats.put("Health",stats.get("Health") - damage);
+        stats.put("Health",stats.get("Health")*stats.get("Defense") - damage);
     }
+
     public double calculateDamage(Attacks attack){
         //random number generator
         //if random number is greater than critProbability then the damage is greater.
@@ -76,7 +106,7 @@ public abstract class Characters {
     public int getSize(){
         return moveSet.size();
     }
-    public HashMap<String, Integer> getItems() {
+    public HashMap<Block, Integer> getItems() {
         return items;
     }
     public HashMap<String, Double> getStats() {

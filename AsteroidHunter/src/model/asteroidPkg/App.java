@@ -46,22 +46,10 @@ public class App{
 				cardLayout.show(cards, cardName);
 			}
 	
-	public static void main(String[] args) {
-		
+	public static void main(String[] args) {	
 
 		new App();
-		// SwingUtilities.invokeLater(() -> {
-		// 	// Used to test certain panels
-		// 	// enemy and player are created here to test the battle panel
-			
-		// 	// if(battle.isActive()) {
-		// 	// 	battle.setVisible(true);
-		// 	// } else {
-        //     // new BackgroundFrame("../resources/Space.png",false, new Player()).setVisible(true);
-		// 	// }
-		// 	new MainFrame().setVisible(true);
-			
-		// });
+	
 	}
 
 }

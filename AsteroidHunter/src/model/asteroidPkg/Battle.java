@@ -126,31 +126,19 @@ public class Battle extends JPanel{
         JPanel moves2 = new JPanel(new GridLayout(1,2));
         attackOptions.add(moves1);
         attackOptions.add(moves2);
-        // GridBagConstraints gbc1 = new GridBagConstraints();
-        // gbc1.fill =GridBagConstraints.BOTH;
-        // gbc.weightx = 1.0;
-
-        // gbc1.gridx = 0;
-        // gbc1.gridy = 0;
-        // gbc1.weighty = 3.0;
-        // GridBagConstraints gbc2 = new GridBagConstraints();
-
         
-
-        // gbc1.gridy = 1;
-        // gbc1.weighty = 1.0;
         JButton backButton = new JButton("Back");
         backButton.addActionListener(e -> {
             cardLayout.show(cards,"Options");
         });
         attackOptions.add(backButton);
         moves1.setOpaque(false);
-        //gbc2.gridx = 1;
-        //gbc2.gridy = 0;
+        
 
         //timer to delay the effect of enemy attack so that the player can see the result of their attack first.
         Timer timer = new Timer(5000, event -> {
                     playerHP.setValue(player.getStats().get("Health").intValue());
+                    player.changeTurn();
                     });
         timer.setRepeats(false);
 
@@ -158,22 +146,34 @@ public class Battle extends JPanel{
                     enemyHP.setValue(enemy.getStats().get("Health").intValue());
                     });
         timer.setRepeats(false);
-
+        
         for(int i = 0; i < player.getMoveSet().size(); i++){
             Attacks move = player.getMoveSet().get(i);
             JButton moveButton = new JButton(move.getName());
+            
             moveButton.addActionListener(e-> {
-                Attacks playerAttack = player.attack(enemy,move);
-                messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
-
-                timer2.start();
+                
+                
                 if(player.wonBattle(player,enemy)){
                     messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
-    
+                    //player.addItem(new Block("/model/resources/HealthItemImage.png",0,0,0,0));
                     //change background panel to asteroid belt.
-                    parent.showCard("Space");
-                } else {
+                    Timer timerSpace = new Timer(4000, event2 -> {
+                        parent.showCard("Space");
+                    });
+                    timerSpace.setRepeats(false);
+                    timerSpace.start();
+
+                } else if(!player.isTurnOver()){
+                    System.out.println(player.isTurnOver());
+                    player.changeTurn();
+                    System.out.println(player.isTurnOver());
                     // enemy attack
+                    
+                    Attacks playerAttack = player.attack(enemy,move);
+                    messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
+
+                    timer2.start();
                     Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy));
                     Timer timer3 = new Timer(4000, event -> {
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());

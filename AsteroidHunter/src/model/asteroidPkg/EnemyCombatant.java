@@ -10,7 +10,7 @@ public class EnemyCombatant extends Characters {
     public EnemyCombatant(EnemyCombatant other){
         super();
     }
-    public EnemyCombatant(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats, HashMap<String, Integer> items){
+    public EnemyCombatant(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats, HashMap<Block, Integer> items){
         super(name,moveset,stats,items);
     }
 
