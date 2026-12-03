@@ -4,39 +4,54 @@ import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.Image;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.Timer;
 
-public class Battle extends JFrame{
-    private int rowCount = 21;
-	private int columnCount = 19; 
-	private int tileSize = 32;
-	private int boardWidth = columnCount * tileSize;
-	private int boardHeight = rowCount * tileSize;
+public class Battle extends JPanel{
     private boolean battle = false;
     private Player player;
-
-    public Battle(Player player,EnemyCombatant enemy) {
-    
-      setSize(boardWidth, boardHeight);
+    private boolean active = true;
+    private App parent;
+    public boolean isActive() {
+        return active;
+    }
+    public void setActive() {
+        this.active = true;
+    }
+    public void setInactive() {
+        this.active = false;
+    }
+    public Battle(Player player,EnemyCombatant enemy,App parent) {
+    this.parent = parent;
+    setLayout(new BorderLayout());
+      //setSize(boardWidth, boardHeight);
 
         ImagePanel backgroundPanel = new ImagePanel("../resources/Battle.png");
         backgroundPanel.setLayout(new BorderLayout());
 
+        // Panel for text feed back based on actions
+        JPanel messagePanel = new JPanel(new BorderLayout());
+        messagePanel.setBackground(new Color(25, 25, 112));
+        JLabel messageLabel = new JLabel("Choose an action",JLabel.CENTER);
+        messageLabel.setFont(new Font("Arial",Font.BOLD,24));
+        messageLabel.setForeground(Color.WHITE);
+        messagePanel.add(messageLabel,BorderLayout.CENTER);
+
+        //messageLabel.setFont();
         JPanel bottomPanel = new JPanel(new BorderLayout());
         bottomPanel.setOpaque(false);
 
-        JPanel topPanel = new JPanel(new BorderLayout());
+        JPanel topPanel = new JPanel(new GridLayout(1,2));
         topPanel.setOpaque(false);
         //Player Health Panel
-        JLabel playerName = new JLabel("Player Name");
+        JLabel playerName = new JLabel(player.getName());
         playerName.setFont(new Font("Arial",Font.BOLD,24));
         playerName.setForeground(Color.WHITE);
         JProgressBar playerHP = new JProgressBar(0,100);
@@ -47,7 +62,7 @@ public class Battle extends JFrame{
         playerHPPanel.add(playerName,BorderLayout.NORTH);
         playerHPPanel.add(playerHP,BorderLayout.CENTER);
         //Enemy Health Panel
-        JLabel enemyName = new JLabel("Enemy Name");
+        JLabel enemyName = new JLabel(enemy.getName());
         enemyName.setFont(new Font("Arial",Font.BOLD,24));
         enemyName.setForeground(Color.WHITE);
         JProgressBar enemyHP = new JProgressBar(0,100);
@@ -57,20 +72,25 @@ public class Battle extends JFrame{
         enemyHPPanel.setOpaque(false);
         enemyHPPanel.add(enemyName,BorderLayout.NORTH);
         enemyHPPanel.add(enemyHP,BorderLayout.CENTER);
-        backgroundPanel.add(enemyHPPanel,BorderLayout.NORTH);
+        backgroundPanel.add(topPanel,BorderLayout.NORTH);
         CardLayout cardLayout = new CardLayout();
         JPanel cards = new JPanel(cardLayout);
         cards.setOpaque(false);
 
-        JPanel options = new JPanel(new GridBagLayout());
+        JPanel options = new JPanel(new GridLayout(2,2));
         GridBagConstraints gbc = new GridBagConstraints();
+        topPanel.add(enemyHPPanel);
+        JPanel blankPanel = new JPanel();
+        blankPanel.setOpaque(false);
+        topPanel.add(blankPanel);
 
         options.setOpaque(false);
         //gbc.gridx = 1;
         //gbc.gridy = 0;
-
-        Image attackImage = new ImageIcon("../resources/button-attack.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
+        
+        Image attackImage = new ImageIcon("../resources/button-attack.png").getImage().getScaledInstance(150, 100, Image.SCALE_SMOOTH);
         JButton attackOption = new JButton(new ImageIcon(attackImage));
+        attackOption.setBackground(new Color(12,12,24));
         attackOption.setBorder(BorderFactory.createEmptyBorder());
         options.add(attackOption,gbc);
 
@@ -80,6 +100,7 @@ public class Battle extends JFrame{
         Image skillImage = new ImageIcon("../resources/button-skills.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
         JButton skillOption = new JButton(new ImageIcon(skillImage));
         skillOption.setBorder(BorderFactory.createEmptyBorder());
+        skillOption.setBackground(new Color(12,12,24));
         options.add(skillOption,gbc);
 
         //gbc.gridx = 2;
@@ -87,6 +108,7 @@ public class Battle extends JFrame{
         Image itemImage = new ImageIcon("../resources/button-items.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
         JButton itemOption = new JButton(new ImageIcon(itemImage));
         itemOption.setBorder(BorderFactory.createEmptyBorder());
+        itemOption.setBackground(new Color(12,12,24));
         options.add(itemOption,gbc);
 
         //gbc.gridx = 2;
@@ -94,107 +116,108 @@ public class Battle extends JFrame{
         Image retreatImage = new ImageIcon("../resources/button-retreat.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
         JButton retreatOption = new JButton(new ImageIcon(retreatImage));
         retreatOption.setBorder(BorderFactory.createEmptyBorder());
+        retreatOption.setBackground(new Color(12,12,24));
+
         options.add(retreatOption,gbc);
-
+        //Attack Options
+        JPanel attackOptions = new JPanel(new GridLayout(3,1));
         //MOVES
-        JPanel moves = new JPanel(new GridBagLayout());
-        GridBagConstraints gbc2 = new GridBagConstraints();
+        JPanel moves1 = new JPanel(new GridLayout(1,2));
+        JPanel moves2 = new JPanel(new GridLayout(1,2));
+        attackOptions.add(moves1);
+        attackOptions.add(moves2);
+        // GridBagConstraints gbc1 = new GridBagConstraints();
+        // gbc1.fill =GridBagConstraints.BOTH;
+        // gbc.weightx = 1.0;
 
-        moves.setOpaque(false);
+        // gbc1.gridx = 0;
+        // gbc1.gridy = 0;
+        // gbc1.weighty = 3.0;
+        // GridBagConstraints gbc2 = new GridBagConstraints();
+
+        
+
+        // gbc1.gridy = 1;
+        // gbc1.weighty = 1.0;
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> {
+            cardLayout.show(cards,"Options");
+        });
+        attackOptions.add(backButton);
+        moves1.setOpaque(false);
         //gbc2.gridx = 1;
         //gbc2.gridy = 0;
 
-        if(player.getMoveSet().size() ==1){
-            Attacks move1 = player.getMoveSet().get(0);
-            JButton move1Button = new JButton(move1.getName());
-            move1Button.addActionListener(e-> {
-                player.attack(enemy,move1);
+        //timer to delay the effect of enemy attack so that the player can see the result of their attack first.
+        Timer timer = new Timer(5000, event -> {
+                    playerHP.setValue(player.getStats().get("Health").intValue());
+                    });
+        timer.setRepeats(false);
 
-                enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                if(enemy.getStats().get("Health") <= 0){
-                    //add center panel explaining win 
-                    //change background panel to asteroid belt.
-                } else {
-                    // enemy attack
-                    enemy.attack(player,enemy.choose_move(player,enemy));
-                }
-                playerHP.setValue(player.getStats().get("Health").intValue());
-                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
-            });
+        Timer timer2 = new Timer(2000, event -> {
+                    enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                    });
+        timer.setRepeats(false);
+
+        for(int i = 0; i < player.getMoveSet().size(); i++){
+            Attacks move = player.getMoveSet().get(i);
+            JButton moveButton = new JButton(move.getName());
+            moveButton.addActionListener(e-> {
+                Attacks playerAttack = player.attack(enemy,move);
+                messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
+
+                timer2.start();
+                if(player.wonBattle(player,enemy)){
+                    messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
     
-            moves.add(move1Button);
-        }
-        if(player.getMoveSet().size() ==2){
-            Attacks move2 = player.getMoveSet().get(1);
-            JButton move2Button = new JButton(move2.getName());
-            move2Button.addActionListener(e-> {
-                player.attack(enemy,move2);
-
-                enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                if(enemy.getStats().get("Health") <= 0){
-                    //add center panel explaining win 
                     //change background panel to asteroid belt.
+                    parent.showCard("Space");
                 } else {
                     // enemy attack
-                    enemy.attack(player,enemy.choose_move(player,enemy));
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy));
+                    Timer timer3 = new Timer(4000, event -> {
+                        messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
+                        });
+                    timer3.setRepeats(false);
+                    timer3.start();
+                    timer.start();  
+                    
                 }
-                playerHP.setValue(player.getStats().get("Health").intValue());
                 //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
             });
-            moves.add(move2Button);
+            if(i < 2){
+                moves1.add(moveButton);
+            } else {
+                moves2.add(moveButton);
+            }
         }
-        if(player.getMoveSet().size() ==3){
-            Attacks move3 = player.getMoveSet().get(2);
-            JButton move3Button = new JButton(move3.getName());
-            move3Button.addActionListener(e-> {
-                player.attack(enemy,move3);
-
-                enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                if(enemy.getStats().get("Health") <= 0){
-                    //add center panel explaining win 
-                    //change background panel to asteroid belt.
-                } else {
-                    // enemy attack
-                    enemy.attack(player,enemy.choose_move(player,enemy));
-                }
-                playerHP.setValue(player.getStats().get("Health").intValue());
-                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
-            });
-            moves.add(move3Button);
-        }
-        if(player.getMoveSet().size() ==4){
-            Attacks move4 = player.getMoveSet().get(3);
-            JButton move4Button = new JButton(move4.getName());
-            move4Button.addActionListener(e-> {
-                player.attack(enemy,move4);
-
-                enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                if(enemy.getStats().get("Health") <= 0){
-                    //add center panel explaining win 
-                    //change background panel to asteroid belt.
-                } else {
-                    // enemy attack
-                    enemy.attack(player,enemy.choose_move(player,enemy));
-                }
-                playerHP.setValue(player.getStats().get("Health").intValue());
-                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
-            });
-            moves.add(move4Button);
-        }
-
-
         cards.add(options,"Options");
 
         attackOption.addActionListener(e -> {
             cardLayout.show(cards,"Moves");
         });
-        cards.add(moves,"Moves");
+        cards.add(attackOptions,"Moves");
         bottomPanel.add(playerHPPanel,BorderLayout.NORTH);
-        bottomPanel.add(cards,BorderLayout.SOUTH);
+        //bottomPanel.add(messagePanel,BorderLayout.CENTER);
+        //make the panel to the south that splits the screen in two halves. one for the actions and the other for the message panel.
+        //bottomPanel.add(messagePanel,BorderLayout.CENTER);
+        //bottomPanel.add(cards,BorderLayout.SOUTH);
+        JPanel leftBottomPanel = new JPanel(new BorderLayout());
+        leftBottomPanel.setOpaque(false);
+        leftBottomPanel.add(cards,BorderLayout.CENTER);
+
+        JPanel rightBottomPanel = new JPanel(new BorderLayout());
+        rightBottomPanel.setOpaque(false);
+        rightBottomPanel.add(messagePanel,BorderLayout.CENTER);
+        JPanel bottomSplitPanel = new JPanel(new GridLayout(1,2));
+        bottomSplitPanel.setOpaque(false);
+        bottomSplitPanel.add(leftBottomPanel);
+        bottomSplitPanel.add(rightBottomPanel);
+        bottomPanel.add(bottomSplitPanel,BorderLayout.SOUTH);
         backgroundPanel.add(bottomPanel,BorderLayout.SOUTH);
-        
-        setContentPane(backgroundPanel);
-        setLocationRelativeTo(null);
+        add(backgroundPanel, BorderLayout.CENTER);
+        // setContentPane(backgroundPanel);
+        // setLocationRelativeTo(null);
      }
     
 

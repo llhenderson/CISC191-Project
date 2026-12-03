@@ -21,8 +21,9 @@ public class Player extends Characters {
                 put("Power", 10.0);
                 put("Defense", 5.0);
             }
-        });
-        this.items = items;
+        },
+        items);
+        
     }
     
     public void pickupItem(Block gameItem){

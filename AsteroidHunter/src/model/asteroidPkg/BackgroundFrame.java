@@ -1,7 +1,7 @@
 import java.awt.*;
 import javax.swing.*;
 
-public class BackgroundFrame extends JFrame {
+public class BackgroundFrame extends JPanel {
     private int rowCount = 21;
 	private int columnCount = 19; 
 	private int tileSize = 32;
@@ -10,10 +10,12 @@ public class BackgroundFrame extends JFrame {
     private boolean battle = false;
     private boolean attacking = false;
     private Player player;
-    public BackgroundFrame(String path,boolean battle, Player player) {
+    private App parent;
+    public BackgroundFrame(String path,boolean battle, Player player,App parent) {
         this.player = player;
-        setSize(boardWidth, boardHeight);
-        
+        this.parent = parent;
+       // setSize(boardWidth, boardHeight);
+        setLayout(new BorderLayout());
 
         ImagePanel backgroundPanel = new ImagePanel(path);
         backgroundPanel.setLayout(new BorderLayout());
@@ -37,16 +39,17 @@ public class BackgroundFrame extends JFrame {
 =======
 >>>>>>> 16028323e980f81edd4ad16bdb4bd0987c028b48
         backgroundPanel.add(gamePanel, BorderLayout.CENTER);
-        setContentPane(backgroundPanel);
-        setLocationRelativeTo(null);
+        // setContentPane(backgroundPanel);
+        // setLocationRelativeTo(null);
         }
         else {
             //add the actions
-            setContentPane(backgroundPanel);
-            setLocationRelativeTo(null);
+            // setContentPane(backgroundPanel);
+            // setLocationRelativeTo(null);
         }   
-    
+        add(backgroundPanel, BorderLayout.CENTER);
     }
+    
 }
 class ImagePanel extends JPanel {
     private Image image;
