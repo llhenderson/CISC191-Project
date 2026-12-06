@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.util.Random;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -17,6 +18,13 @@ import javax.swing.Timer;
 public class Battle extends JPanel{
     private boolean battle = false;
     private Player player;
+    //the players battle defense is based on their defense stat and can get raised or lowered throughout the battle
+    private double playerPower;
+    private double playerDefense;
+    private double playerCritProbability;
+    private double enemyPower;
+    private double enemyDefense;
+    private double enemyCritProbability;
     private boolean active = true;
     private App parent;
     public boolean isActive() {
@@ -28,8 +36,37 @@ public class Battle extends JPanel{
     public void setInactive() {
         this.active = false;
     }
+    public String useSkill(Characters target, Skill skill){
+        Random random = new Random();
+        double number = random.nextDouble();
+        if(number >= skill.getSuccessProb()){
+            if(skill.getStat() == "Attack") {
+                playerPower += skill.getEffect();
+                return "Attack Boosted";
+            } else if (skill.getStat() == "Defense"){            
+                playerDefense += skill.getEffect(); 
+                
+                return "Defense Boosted";
+            } else if (skill.getStat() == "Negative Attack"){
+                enemyDefense += skill.getEffect();
+
+                return "Enemy attack decreased";
+            } else if(skill.getStat() == "Crit Probability"){
+                playerCritProbability += skill.getEffect();
+                return "Critical hit probability increased";
+            }
+        } else {
+            return "Skill Failed";
+        }
+        return null;
+    }
     public Battle(Player player,EnemyCombatant enemy,App parent) {
     this.parent = parent;
+    playerPower = player.getStats().get("Power");
+    playerDefense = player.getStats().get("Defense");
+    enemyDefense = enemy.getStats().get("Defense");
+
+
     setLayout(new BorderLayout());
       //setSize(boardWidth, boardHeight);
 
@@ -77,6 +114,18 @@ public class Battle extends JPanel{
         JPanel cards = new JPanel(cardLayout);
         cards.setOpaque(false);
 
+        //timer to delay the effect of enemy attack so that the player can see the result of their attack first.
+        Timer timer = new Timer(5000, event -> {
+                    playerHP.setValue(player.getStats().get("Health").intValue());
+                    player.changeTurn();
+                    });
+        timer.setRepeats(false);
+
+        Timer timer2 = new Timer(2000, event -> {
+                    enemyHP.setValue(enemy.getStats().get("Health").intValue());
+                    });
+        timer.setRepeats(false);
+
         JPanel options = new JPanel(new GridLayout(2,2));
         GridBagConstraints gbc = new GridBagConstraints();
         topPanel.add(enemyHPPanel);
@@ -95,10 +144,11 @@ public class Battle extends JPanel{
         options.add(attackOption,gbc);
 
         
-        //gbc.gridx = 1;
-        //gbc.gridy = 1;
+
         Image skillImage = new ImageIcon("../resources/button-skills.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
+        // add skills to boost defense, attack, crit attack chance
         JButton skillOption = new JButton(new ImageIcon(skillImage));
+    
         skillOption.setBorder(BorderFactory.createEmptyBorder());
         skillOption.setBackground(new Color(12,12,24));
         options.add(skillOption,gbc);
@@ -119,6 +169,48 @@ public class Battle extends JPanel{
         retreatOption.setBackground(new Color(12,12,24));
 
         options.add(retreatOption,gbc);
+        //Skill Options
+        JPanel skillOptions = new JPanel(new GridLayout(3,1));
+        JPanel skills1 = new JPanel(new GridLayout(1,2));
+        JPanel skills2 = new JPanel(new GridLayout(1,2));
+        skillOptions.add(skills1);
+        skillOptions.add(skills2);
+
+        for(int i = 0; i < player.getSkills().size();i++){
+            Skill skillMove = player.getSkills().get(i);
+            JButton skillButton = new JButton(skillMove.getName());
+            skillButton.addActionListener(e-> {
+            
+            if(!player.isTurnOver()){
+                    player.changeTurn();
+                    messageLabel.setText(useSkill(player,skillMove));
+
+            
+                    
+                    // enemy attack
+
+                    timer2.start();
+                    
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
+                    Timer timer3 = new Timer(4000, event -> {
+                        messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
+                        });
+                    timer3.setRepeats(false);
+                    timer3.start();
+                    timer.start();  
+                    
+                }
+
+            });
+            if(i < 2){
+                skills1.add(skillButton);
+            } else {
+                skills2.add(skillButton);
+
+            }
+        }
+    
+        
         //Attack Options
         JPanel attackOptions = new JPanel(new GridLayout(3,1));
         //MOVES
@@ -132,20 +224,16 @@ public class Battle extends JPanel{
             cardLayout.show(cards,"Options");
         });
         attackOptions.add(backButton);
-        moves1.setOpaque(false);
+
+        JButton backButtonskills = new JButton("Back");
+        backButtonskills.addActionListener(e -> {
+            cardLayout.show(cards,"Options");
+        });
+        skillOptions.add(backButtonskills);
+        //moves1.setOpaque(false);
         
 
-        //timer to delay the effect of enemy attack so that the player can see the result of their attack first.
-        Timer timer = new Timer(5000, event -> {
-                    playerHP.setValue(player.getStats().get("Health").intValue());
-                    player.changeTurn();
-                    });
-        timer.setRepeats(false);
 
-        Timer timer2 = new Timer(2000, event -> {
-                    enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                    });
-        timer.setRepeats(false);
         
         for(int i = 0; i < player.getMoveSet().size(); i++){
             Attacks move = player.getMoveSet().get(i);
@@ -153,7 +241,8 @@ public class Battle extends JPanel{
             
             moveButton.addActionListener(e-> {
                 
-                
+                Attacks playerAttack = player.attack(enemy,move,enemyDefense,playerPower,playerCritProbability);
+
                 if(player.wonBattle(player,enemy)){
                     messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
                     //player.addItem(new Block("/model/resources/HealthItemImage.png",0,0,0,0));
@@ -165,16 +254,15 @@ public class Battle extends JPanel{
                     timerSpace.start();
 
                 } else if(!player.isTurnOver()){
-                    System.out.println(player.isTurnOver());
                     player.changeTurn();
-                    System.out.println(player.isTurnOver());
+                    
                     // enemy attack
                     
-                    Attacks playerAttack = player.attack(enemy,move);
                     messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
 
                     timer2.start();
-                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy));
+                    
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,playerPower,0.0);
                     Timer timer3 = new Timer(4000, event -> {
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
                         });
@@ -192,16 +280,17 @@ public class Battle extends JPanel{
             }
         }
         cards.add(options,"Options");
-
+        skillOption.addActionListener(e -> {
+            cardLayout.show(cards,"Skill");
+        });
         attackOption.addActionListener(e -> {
             cardLayout.show(cards,"Moves");
         });
         cards.add(attackOptions,"Moves");
+        cards.add(skillOptions,"Skill");
+
         bottomPanel.add(playerHPPanel,BorderLayout.NORTH);
-        //bottomPanel.add(messagePanel,BorderLayout.CENTER);
-        //make the panel to the south that splits the screen in two halves. one for the actions and the other for the message panel.
-        //bottomPanel.add(messagePanel,BorderLayout.CENTER);
-        //bottomPanel.add(cards,BorderLayout.SOUTH);
+        
         JPanel leftBottomPanel = new JPanel(new BorderLayout());
         leftBottomPanel.setOpaque(false);
         leftBottomPanel.add(cards,BorderLayout.CENTER);

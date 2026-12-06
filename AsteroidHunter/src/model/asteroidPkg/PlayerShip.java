@@ -105,17 +105,6 @@ public class PlayerShip extends AsteroidHunterShip
 		}
 		healthItems.remove(itemCollected);
 		
-		// if (enemyEncounter(enemy))
-		// {
-		// 	// initiate battle
-		// 	if (player.isDefeated())
-		// 	{
-		// 		// Update health of PlayerShip
-		// 		double currentHealth = health.get("Health");
-		// 		double newHealth = currentHealth - 10;
-		// 		health.put("Health", newHealth);
-		// 	}
-		// }
 	}
 
 	public boolean enemyEncounter(EnemyShip enemy)

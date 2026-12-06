@@ -20,6 +20,12 @@ public class App{
 			player.addAttack(new Attacks(  "Grenade Throw", 40.0, .1));
 			enemy.addAttack(new Attacks("Laser Blast",20.0,.3));
 			enemy.setName("Evil Bob");
+			enemy.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
+			player.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
+			player.addSkill(new Skill("Charge attack",.5,100,"Attack"));
+			player.addSkill(new Skill("Focus",.5,100,"Crit Probability"));
+			player.addSkill(new Skill("tbd",.5,-5,"Negative Attack"));
+
 		Battle battle = new Battle(player,enemy,this);
             BackgroundFrame backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
 
