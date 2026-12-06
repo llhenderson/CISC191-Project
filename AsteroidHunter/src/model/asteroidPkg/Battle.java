@@ -27,14 +27,24 @@ public class Battle extends JPanel{
     private double enemyCritProbability;
     private boolean active = true;
     private App parent;
-    public boolean isActive() {
-        return active;
-    }
-    public void setActive() {
-        this.active = true;
-    }
-    public void setInactive() {
-        this.active = false;
+    // public boolean isActive() {
+    //     return active;
+    // }
+    // public void setActive() {
+    //     this.active = true;
+    // }
+    // public void setInactive() {
+    //     this.active = false;
+    // 
+    public void endOfBattle(JLabel messageLabel,Player player, EnemyCombatant enemy){
+
+        messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
+        player.gainExperience(enemy.getExperience());
+        Timer wait = new Timer(1000, event -> {
+                        messageLabel.setText(player.getName() + " Has gained " + enemy.getExperience());
+                        });
+                    wait.setRepeats(false);
+                    wait.start();
     }
     public String useSkill(Characters target, Skill skill){
         Random random = new Random();
@@ -165,6 +175,15 @@ public class Battle extends JPanel{
         //gbc.gridy = 0;
         Image retreatImage = new ImageIcon("../resources/button-retreat.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
         JButton retreatOption = new JButton(new ImageIcon(retreatImage));
+
+        retreatOption.addActionListener(e -> {
+            messageLabel.setText("Tactical Withdrawal initiated");
+            Timer retreatTimer = new Timer(2000, event -> {
+                parent.showCard("Space");
+                });
+            retreatTimer.setRepeats(false);
+            retreatTimer.start();
+        });
         retreatOption.setBorder(BorderFactory.createEmptyBorder());
         retreatOption.setBackground(new Color(12,12,24));
 
@@ -244,9 +263,19 @@ public class Battle extends JPanel{
                 Attacks playerAttack = player.attack(enemy,move,enemyDefense,playerPower,playerCritProbability);
 
                 if(player.wonBattle(player,enemy)){
-                    messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
+                    //** CLEANUP */
+                    playerPower = 0;
+                    playerDefense = 0;
+                    playerCritProbability = 0;
+                    enemyPower = 0;
+                    enemyDefense = 0;
+                    enemyCritProbability = 0;
+                    active = true;
+
+
                     //player.addItem(new Block("/model/resources/HealthItemImage.png",0,0,0,0));
                     //change background panel to asteroid belt.
+                    endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = new Timer(4000, event2 -> {
                         parent.showCard("Space");
                     });
@@ -271,7 +300,6 @@ public class Battle extends JPanel{
                     timer.start();  
                     
                 }
-                //System.out.println("Enemy health is now: " + enemy.stats.get("Health"));
             });
             if(i < 2){
                 moves1.add(moveButton);

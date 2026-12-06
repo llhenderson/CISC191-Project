@@ -7,6 +7,7 @@ public abstract class Characters {
     private HashMap<String, Double> stats;
     private HashMap<Block, Integer> items;
     private ArrayList<Skill> skills;
+    public int level;
     //Basic attack for all characters.
     public Characters(String name, ArrayList<Attacks> moveSet, HashMap<String, Double> stats, HashMap<Block, Integer> items,int level,ArrayList<Skill> skills){
         this.name = name;
@@ -33,6 +34,7 @@ public abstract class Characters {
                 put("Experience",0.0);
             }
         };
+        this.level = 1;
         this.items = new HashMap<>();
         Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"),.5);
         this.moveSet = new ArrayList<>();
@@ -74,12 +76,42 @@ public abstract class Characters {
             items.put(item,items.get(item) -1);
         }
     }
+
+    /** GETTERS*/
+    public String getName() {
+        return name;
+    }
+
+    public ArrayList<Attacks> getMoveSet() {
+        return moveSet;
+    }
+    public int getSize(){
+        return moveSet.size();
+    }
+
+    public HashMap<Block, Integer> getItems() {
+        return items;
+    }
+    public HashMap<String, Double> getStats() {
+        return stats;
+    }
+
+    /** SETTERS */
+    public void setName(String name) {
+        this.name = name;
+    }
+    
     public void addAttack(Attacks attack){
         moveSet.add(attack);
     }
     public void addSkill(Skill skill){
         skills.add(skill);
     }
+
+    /** ATTACK METHODS */
+
+    //For computer controlled enemies, the decision of which attack to use will be handled by a min-max
+    //algorithm then the attack will be executed by this method.
     public void takeDamage(double damage) {
         stats.put("Health",stats.get("Health")- damage);
     }
@@ -107,26 +139,6 @@ public abstract class Characters {
             }
         }
     }
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-    public ArrayList<Attacks> getMoveSet() {
-        return moveSet;
-    }
-    public int getSize(){
-        return moveSet.size();
-    }
-    public HashMap<Block, Integer> getItems() {
-        return items;
-    }
-    public HashMap<String, Double> getStats() {
-        return stats;
-    }
-    //For computer controlled enemies, the decision of which attack to use will be handled by a min-max
-    //algorithm then the attack will be executed by this method.
 
     public Attacks attack(Characters target, Attacks attack, double battleDefense, double battleAttack,double critProb) {
         target.takeDamage(calculateDamage(attack,battleDefense,battleAttack,critProb));
