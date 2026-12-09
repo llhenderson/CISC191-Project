@@ -69,14 +69,11 @@ public class Astar
         }
     }
 
-    static final int ROW = 9;
-    static final int COL = 10;
-
     // Method to check whether given cell (row, col) is valid
-    static boolean isValid(int row, int col)
+    static boolean isValid(int row, int col, int maxRow, int maxCol)
     {
         // Returns true if row & col numbers are within range
-        return (row >= 0) && (row < ROW) && (col >= 0) && (col < COL);
+        return (row >= 0) && (row < maxRow) && (col >= 0) && (col < maxCol);
     }
 
     // Method to check if given cell is blocked or not
@@ -102,7 +99,7 @@ public class Astar
     static char tracePath(Cell[][] cellDetails, Pair target)
     {
         // System.out.println("The Path is ");
-
+        int tileSize = 32;
         int row = target.first;
         int col = target.second;
 
@@ -152,15 +149,20 @@ public class Astar
     // using A* algorithm
     static char aStarAlgo(int[][] grid, Pair source, Pair target)
     {
+        int maxRow = grid.length;
+        int maxCol = grid[0].length;
+
         // If source is out of range
-        if (!isValid(source.first, source.second))
+        if (!isValid(source.first, source.second, maxRow, maxCol))
         {
+            //System.out.println("Source is out of range.");
             return 'X';
         }
 
         // If target is out of range
-        if (!isValid(target.first, target.second))
+        if (!isValid(target.first, target.second, maxRow, maxCol))
         {
+            System.out.println("Target is out of range.");
             return 'X';
         }
 
@@ -181,14 +183,14 @@ public class Astar
 
         // Create closed list & initialize it to false, meaning no
         // cells have been included. 
-        boolean[][] closedList = new boolean[ROW][COL];
+        boolean[][] closedList = new boolean[maxRow][maxCol];
 
         // Initialize new 2D Cell array to hold cell details
-        Cell[][] cellDetails = new Cell[ROW][COL];
+        Cell[][] cellDetails = new Cell[maxRow][maxCol];
 
-        for (int i = 0; i < ROW; i++)
+        for (int i = 0; i < maxRow; i++)
         {
-            for (int j = 0; j < COL; j++)
+            for (int j = 0; j < maxCol; j++)
             {
                 cellDetails[i][j] = new Cell();
             }
@@ -252,7 +254,7 @@ public class Astar
                 int newCol = j + dCol[dir];
 
                 // Only process cell if valid
-                if (isValid(newRow, newCol))
+                if (isValid(newRow, newCol, maxRow, maxCol))
                 {
                     // Check if target cell is same as current successor
                     if (atTarget(newRow, newCol, target))

@@ -14,27 +14,27 @@ public class App{
 
 		EnemyCombatant enemy = new EnemyCombatant();
 			Player player = new Player();
-			player.setName("Phil");
-			player.addAttack(new Attacks("Laser Blast",20.0,.3));
-			player.addAttack(new Attacks( "Dagar Slash", 30.0, .2));
-			player.addAttack(new Attacks(  "Grenade Throw", 40.0, .1));
-			enemy.addAttack(new Attacks("Laser Blast",20.0,.3));
-			enemy.setName("Evil Bob");
-			enemy.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
-			player.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
-			player.addSkill(new Skill("Charge attack",.5,100,"Attack"));
-			player.addSkill(new Skill("Focus",.5,100,"Crit Probability"));
-			player.addSkill(new Skill("tbd",.5,-5,"Negative Attack"));
+			// player.setName("Phil");
+			// player.addAttack(new Attacks("Laser Blast",20.0,.3));
+			// player.addAttack(new Attacks( "Dagar Slash", 30.0, .2));
+			// player.addAttack(new Attacks(  "Grenade Throw", 40.0, .1));
+			// enemy.addAttack(new Attacks("Laser Blast",20.0,.3));
+			// enemy.setName("Evil Bob");
+			// enemy.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
+			// player.addSkill(new Skill("Seek Cover",.5,100,"Defense"));
+			// player.addSkill(new Skill("Charge attack",.5,100,"Attack"));
+			// player.addSkill(new Skill("Focus",.5,100,"Crit Probability"));
+			// player.addSkill(new Skill("tbd",.5,-5,"Negative Attack"));
 
 		Battle battle = new Battle(player,enemy,this);
-            BackgroundFrame backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
+        BackgroundFrame backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
 
             cards.add(battle, "Battle");
 			cards.add(backgroundFrame, "Space");
             //cards.add(backgroundFrame, "Space");
 			frame.add(cards);
 
-			cardLayout.show(cards, "Battle");
+			cardLayout.show(cards, "Space");
 		int rowCount = 21;
 		int columnCount = 19; 
 		int tileSize = 32;

@@ -57,11 +57,11 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	        "          A        ",
 	        "   A             A ",
 	        "   I      A        ",
-	        "                   ",
+	        "     E             ",
 	        "     A          A  ",
 	        "A            A     ",
 	        "       A        A  ",
-			" A  E              ",
+			" A                 ",
 			"    A     A     A  ",
 	        "     A             ",
 	        "      A   P   A    ",
@@ -97,6 +97,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	EnemyShip enemyShip;
 	Player pilot = new Player();
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
+	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 	
 	Timer gameLoop;
@@ -125,14 +126,6 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			EnemyShipImageDown = new ImageIcon(getClass().getResource("/model/resources/enemyShip-down.png")).getImage();
 			EnemyShipImageRight = new ImageIcon(getClass().getResource("/model/resources/enemyShip-right.png")).getImage();
 			EnemyShipImageLeft = new ImageIcon(getClass().getResource("/model/resources/enemyShip-left.png")).getImage();
-			// EnemyShipImageUpLabel = new JLabel(new ImageIcon(EnemyShipImageUp));
-			// EnemyShipImageDownLabel = new JLabel(new ImageIcon(EnemyShipImageDown));
-			// EnemyShipImageRightLabel = new JLabel(new ImageIcon(EnemyShipImageRight));
-			// EnemyShipImageLeftLabel = new JLabel(new ImageIcon(EnemyShipImageLeft));
-			// EnemyShipImageUp = new JLabel(new ImageIcon(getClass().getResource("/model/resources/enemyShip-up.png")).getImage());
-			// EnemyShipImageDown = new JLabel(new ImageIcon(getClass().getResource("/model/resources/enemyShip-down.png")).getImage());
-			// EnemyShipImageRight = new JLabel(new ImageIcon(getClass().getResource("/model/resources/enemyShip-right.png")).getImage());
-			// EnemyShipImageLeft = new JLabel(new ImageIcon(getClass().getResource("/model/resources/enemyShip-left.png")).getImage());
 			
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
 			loadMap(tileMap);
@@ -145,6 +138,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
 		//Blocks for other characters can be added here.
+		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
 		for(int r = 0; r < rowCount; r++ ) {
 			for(int c=0; c < columnCount; c++) {
 				String row = tileMap[r];
@@ -155,24 +149,34 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				if(tileType == 'A') {
 					Block asteroid = new Block(AsteroidImage, x, y, tileSize,tileSize);
 					asteroids.add(asteroid);
+					convertedMap[x][y] = 1;
 					} 
 				if(tileType == 'I') {
 					Block item = new Block(HealthItemImage, x, y, tileSize, tileSize);
 					items.add(item);
+					convertedMap[x][y] = 1;
 				}
 				if(tileType == 'P') {
 					playerShip = new PlayerShip(pilot, PlayerShipImageUp, x, y, tileSize, tileSize);
+					convertedMap[x][y] = 0;
 				}
 				// Use Math.random to give E random set of coordinates
 				// Make sure random coords is next to asteroid image
 				if(tileType == 'E') {
-					enemyShip = new EnemyShip(enemies, true, EnemyShipImageDown, x, y, tileSize, tileSize);
+					enemyShip = new EnemyShip(enemies, false, EnemyShipImageDown, x, y, tileSize, tileSize);
 					enemyShips.add(enemyShip);
+					convertedMap[x][y] = 0;
+				}
+				//System.out.println(x + " " + y);
+				if(tileType == ' ') {
+					//System.out.println(x + " " + y);
+					convertedMap[x][y] = 0;
 				}
 				//Make conditions for other characters
+				//System.out.print(convertedMap[x][y]);
 			}
+			//System.out.println();
 		}
-		
 	}
 	public void paintComponent(java.awt.Graphics g) {
 		super.paintComponent(g);
@@ -187,14 +191,44 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
 		for(EnemyShip enemyShip : enemyShips) {
-			if (enemyShip.visible) {
-				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			}
+			g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			// if (enemyShip.visible) {
+			// 	g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			// }
 		}
 	}
     @Override 
 	public void actionPerformed(ActionEvent e) {
 		playerShip.move();
+		for (EnemyShip enemyShip : enemyShips)
+		{
+			while (Math.abs(playerShip.x_position - enemyShip.x_position) < 5 || Math.abs(playerShip.y_position - enemyShip.y_position) < 5)
+			{
+				// if (enemyShip.playerEncounter(playerShip))
+				// {
+				// 	System.out.println("Encounter");
+				// 	break;
+				// }
+				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
+				if(newDir =='U') {
+					enemyShip.image = EnemyShipImageUp;
+				}else if(newDir =='D') {
+					enemyShip.image = EnemyShipImageDown;
+				}else if(newDir =='R') {
+					enemyShip.image = EnemyShipImageRight;
+				}else if(newDir =='L') {
+					enemyShip.image = EnemyShipImageLeft;
+				}
+				System.out.println(newDir);
+				enemyShip.updateDirection(newDir);
+				System.out.println("Reached");
+				enemyShip.updateVelocity();
+				System.out.println("Vel");
+				enemyShip.move();
+				System.out.println("Move");
+			}
+			enemyShip.reset();
+		}
 		repaint();
 	}
 
@@ -207,16 +241,16 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	@Override
 	public void keyPressed(KeyEvent e) {
 		if(e.getKeyCode() == KeyEvent.VK_UP) {
-			playerShip.updateDirection('U', asteroids, items);
+			playerShip.updateDirection('U', enemyShips, asteroids, items);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_DOWN) {
-			playerShip.updateDirection('D', asteroids, items);
+			playerShip.updateDirection('D', enemyShips, asteroids, items);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_LEFT) {
-			playerShip.updateDirection('L', asteroids, items);
+			playerShip.updateDirection('L', enemyShips, asteroids, items);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
-			playerShip.updateDirection('R', asteroids, items);
+			playerShip.updateDirection('R', enemyShips, asteroids, items);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}
 		if(playerShip.direction =='U') {

@@ -9,6 +9,7 @@ public class PlayerShip extends AsteroidHunterShip
 	private final int tileSize = 32;
 	private int startX;
 	private int startY;
+	public boolean defeated = false;
 	
 	public PlayerShip(Player initPlayer, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
 	{
@@ -17,6 +18,7 @@ public class PlayerShip extends AsteroidHunterShip
 		this.player = initPlayer;
 		this.startX = initXPos;
 		this.startY = initYPos;
+		this.defeated = false;
 	}
 
 	public Player getPlayer()
@@ -27,6 +29,11 @@ public class PlayerShip extends AsteroidHunterShip
 	public int getHealth()
 	{
 		return this.health.get("Health");
+	}
+
+	public boolean isDefeated()
+	{
+		return this.defeated;
 	}
 	
 	public void move()
@@ -59,7 +66,7 @@ public class PlayerShip extends AsteroidHunterShip
 		}
 	}
 
-	public void updateDirection(char direction, HashSet<Block> asteroids, HashSet<Block> healthItems)
+	public void updateDirection(char direction, HashSet<EnemyShip> enemies, HashSet<Block> asteroids, HashSet<Block> healthItems)
 	{
 		this.direction = direction;
 		updateVelocity();
@@ -104,10 +111,18 @@ public class PlayerShip extends AsteroidHunterShip
 			}
 		}
 		healthItems.remove(itemCollected);
-		
+		for (Block enemy : enemies)
+		{
+			if (enemyEncounter(enemy))
+			{
+				this.velocityX = 0;
+				this.velocityY = 0;
+				// initiate battle
+			}
+		}	
 	}
 
-	public boolean enemyEncounter(EnemyShip enemy)
+	public boolean enemyEncounter(Block enemy)
 	{
 		return this.x_position < enemy.x_position + enemy.width &&
 			   this.x_position + this.width > enemy.x_position &&
@@ -134,4 +149,5 @@ public class PlayerShip extends AsteroidHunterShip
 	{
 		player.pickupItem(gameItem);
 	}
+
 }
