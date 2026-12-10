@@ -99,7 +99,6 @@ public class Astar
     static char tracePath(Cell[][] cellDetails, Pair target)
     {
         // System.out.println("The Path is ");
-        int tileSize = 32;
         int row = target.first;
         int col = target.second;
 
@@ -155,7 +154,7 @@ public class Astar
         // If source is out of range
         if (!isValid(source.first, source.second, maxRow, maxCol))
         {
-            //System.out.println("Source is out of range.");
+            System.out.println("Source is out of range.");
             return 'X';
         }
 
@@ -263,7 +262,7 @@ public class Astar
                         cellDetails[newRow][newCol].parent_i = i;
                         cellDetails[newRow][newCol].parent_j = j;
 
-                        System.out.println("The target cell is found"); //
+                        //System.out.println("The target cell is found"); //
 
                         direction = tracePath(cellDetails, target);
 
@@ -271,6 +270,7 @@ public class Astar
 
                         if (direction == 'U')
                         {
+                            
                             return 'U';
                         }
                         else if (direction == 'D')

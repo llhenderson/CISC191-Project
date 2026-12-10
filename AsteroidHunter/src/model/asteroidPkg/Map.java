@@ -167,15 +167,11 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 					enemyShips.add(enemyShip);
 					convertedMap[x][y] = 0;
 				}
-				//System.out.println(x + " " + y);
 				if(tileType == ' ') {
-					//System.out.println(x + " " + y);
 					convertedMap[x][y] = 0;
 				}
 				//Make conditions for other characters
-				//System.out.print(convertedMap[x][y]);
 			}
-			//System.out.println();
 		}
 	}
 	public void paintComponent(java.awt.Graphics g) {
@@ -202,7 +198,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 		{
-			while (Math.abs(playerShip.x_position - enemyShip.x_position) < 5 || Math.abs(playerShip.y_position - enemyShip.y_position) < 5)
+			double distance = Math.hypot(Math.abs(playerShip.x_position - enemyShip.x_position), Math.abs(playerShip.y_position - enemyShip.y_position));
+			if (distance < 5.0 * tileSize) 
 			{
 				// if (enemyShip.playerEncounter(playerShip))
 				// {
@@ -211,23 +208,37 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// }
 				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
 				if(newDir =='U') {
+					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageUp;
 				}else if(newDir =='D') {
+					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageDown;
 				}else if(newDir =='R') {
+					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageRight;
 				}else if(newDir =='L') {
+					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageLeft;
 				}
-				System.out.println(newDir);
 				enemyShip.updateDirection(newDir);
-				System.out.println("Reached");
-				enemyShip.updateVelocity();
-				System.out.println("Vel");
-				enemyShip.move();
-				System.out.println("Move");
+				enemyShip.updateVelocity(newDir);
+				enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
+				// Timer timer = new Timer(500, event -> {
+				// 	enemyShip.updateDirection(newDir);
+                //     });
+				// timer.setRepeats(true);
+				// Timer timer2 = new Timer(500, event -> {
+                //     enemyShip.updateVelocity(newDir);
+                //     });
+				// timer2.setRepeats(true);
+				// Timer timer3 = new Timer(500, event -> {
+                //     enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
+                //     });
+				// timer3.setRepeats(true);
+				// enemyShip.updateVelocity();
+				// enemyShip.move();
+				repaint();
 			}
-			enemyShip.reset();
 		}
 		repaint();
 	}
@@ -279,7 +290,5 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			playerShip.velocityX = 0;
 			playerShip.velocityY = 0;
 		}
-		
 	}
-
 }

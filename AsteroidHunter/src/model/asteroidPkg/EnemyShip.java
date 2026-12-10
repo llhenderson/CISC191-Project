@@ -22,14 +22,20 @@ public class EnemyShip extends AsteroidHunterShip
 	{
 		return this.enemies;
 	}
-	
+
 	public void move()
 	{
 		this.x_position += this.velocityX;
 		this.y_position += this.velocityY;
 	}
+	
+	public void move2(int velocityX, int velocityY)
+	{
+		this.x_position += this.velocityX;
+		this.y_position += this.velocityY;
+	}
 
-	public void updateVelocity()
+	public void updateVelocity(char direction)
 	{
 		if (this.direction == 'U')
 		{
@@ -85,6 +91,7 @@ public class EnemyShip extends AsteroidHunterShip
 		if (targetShip.isDefeated() == true)
 		{
 			//this.visible = false;
+			System.out.println("Target defeated");
 			reset();
 			return 'D';
 		}
@@ -95,6 +102,7 @@ public class EnemyShip extends AsteroidHunterShip
 		// }
 		if (playerEncounter(targetShip))
 		{
+			System.out.println("Target encountered");
 			return 'D';
 		}
 		// if (Math.abs(targetShip.x_position - this.x_position) < 5 || Math.abs(targetShip.y_position - this.y_position) < 5)
