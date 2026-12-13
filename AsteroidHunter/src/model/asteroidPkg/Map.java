@@ -96,15 +96,15 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	HashSet<EnemyShip> enemyShips;
 	PlayerShip playerShip;
 	EnemyShip enemyShip;
-	Player pilot = new Player();
+	Player pilot;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 	
 	Timer gameLoop;
-	Map(App parent) {
+	Map(App parent,Player player) {
 			this.parent = parent;
-			
+			this.pilot = player;
 			setPreferredSize(new Dimension(boardWidth, boardHeight));
 			//pulling the image for the space background
 			java.net.URL imageUrl = getClass().getResource("resources/Space.png");

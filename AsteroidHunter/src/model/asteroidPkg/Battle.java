@@ -167,7 +167,7 @@ public class Battle extends JPanel{
         //gbc.gridy = 1;
         Image itemImage = new ImageIcon("../resources/button-items.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
         JButton itemOption = new JButton(new ImageIcon(itemImage));
-        //System.out.println(player.getItems());  
+       
         itemOption.setBorder(BorderFactory.createEmptyBorder());
         itemOption.setBackground(new Color(12,12,24));
         options.add(itemOption,gbc);

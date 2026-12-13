@@ -37,7 +37,7 @@ public class App{
             //cards.add(backgroundFrame, "Space");
 			frame.add(cards);
 
-			cardLayout.show(cards, "Battle");
+			cardLayout.show(cards, "Space");
 		int rowCount = 21;
 		int columnCount = 19; 
 		int tileSize = 32;
@@ -53,10 +53,11 @@ public class App{
 	}
 
 	public void startBattle(EnemyCombatant enemy){
+		System.out.println(player.getItems().size());
 		if(battle != null){
 			cards.remove(battle);
 		}
-
+ 		System.out.println(player.getItems());  
 		battle = new Battle(player,enemy,this);
 		cards.add(battle, "Battle");
 		cards.revalidate();
