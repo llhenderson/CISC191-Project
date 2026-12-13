@@ -36,6 +36,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 
 	private JProgressBar shipHealthBar;
 	
+	private App parent;
 	// private JLabel EnemyShipImageUpLabel;
 	// private JLabel EnemyShipImageDownLabel;
 	// private JLabel EnemyShipImageRightLabel;
@@ -101,8 +102,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 	
 	Timer gameLoop;
-	Map() {
-
+	Map(App parent) {
+			this.parent = parent;
 			
 			setPreferredSize(new Dimension(boardWidth, boardHeight));
 			//pulling the image for the space background
@@ -139,6 +140,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		enemyShips = new HashSet<EnemyShip>();
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
+		ArrayList<EnemyCombatant> createdEnemies = new EnemyCreation().getListOfEnemies();
+		int nextEnemy = 0;
 		for(int r = 0; r < rowCount; r++ ) {
 			for(int c=0; c < columnCount; c++) {
 				String row = tileMap[r];
@@ -163,9 +166,9 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// Use Math.random to give E random set of coordinates
 				// Make sure random coords is next to asteroid image
 				if(tileType == 'E') {
-					enemyShip = new EnemyShip(enemies, false, EnemyShipImageDown, x, y, tileSize, tileSize);
+					EnemyCombatant combatant = createdEnemies.get(nextEnemy++);
+					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
 					enemyShips.add(enemyShip);
-					convertedMap[x][y] = 0;
 				}
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
@@ -173,6 +176,14 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				//Make conditions for other characters
 			}
 		}
+		//Inserts EnemyCombatants into map 1
+		EnemyCreation listOfEnemies = new EnemyCreation();
+		ArrayList<EnemyShip> convertedEnemyShip= new ArrayList<>(enemyShips);
+		//Inserts the enemyCombatant from list
+		//In this case a level 1 enemy
+		//convertedEnemyShip.get(0).getEnemies().add(listOfEnemies.getListOfEnemies().get(0));
+		//level 2 enemy
+		//convertedEnemyShip.get(1).getEnemies().add(listOfEnemies.getListOfEnemies().get(1));
 	}
 	public void paintComponent(java.awt.Graphics g) {
 		super.paintComponent(g);
@@ -208,35 +219,18 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// }
 				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
 				if(newDir =='U') {
-					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageUp;
 				}else if(newDir =='D') {
-					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageDown;
 				}else if(newDir =='R') {
-					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageRight;
 				}else if(newDir =='L') {
-					System.out.println("Direction is " + enemyShip.direction);
 					enemyShip.image = EnemyShipImageLeft;
 				}
 				enemyShip.updateDirection(newDir);
 				enemyShip.updateVelocity(newDir);
 				enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
-				// Timer timer = new Timer(500, event -> {
-				// 	enemyShip.updateDirection(newDir);
-                //     });
-				// timer.setRepeats(true);
-				// Timer timer2 = new Timer(500, event -> {
-                //     enemyShip.updateVelocity(newDir);
-                //     });
-				// timer2.setRepeats(true);
-				// Timer timer3 = new Timer(500, event -> {
-                //     enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
-                //     });
-				// timer3.setRepeats(true);
-				// enemyShip.updateVelocity();
-				// enemyShip.move();
+			
 				repaint();
 			}
 		}

@@ -6,15 +6,18 @@ public class App{
 	private JFrame frame;
 	private static CardLayout cardLayout;
 	private static JPanel cards;
+	private EnemyCombatant enemy;
+	private Battle battle;
+	private Player player;
 	public App() {
 		frame = new JFrame("Asteroid Hunter");
 		cardLayout = new CardLayout();
         cards = new JPanel(cardLayout);
 
 
-		EnemyCombatant enemy = new EnemyCombatant();
-			Player player = new Player();
-			// player.setName("Phil");
+			enemy = new EnemyCombatant();
+			player = new Player();
+			player.setName("Phil");
 			// player.addAttack(new Attacks("Laser Blast",20.0,.3));
 			// player.addAttack(new Attacks( "Dagar Slash", 30.0, .2));
 			// player.addAttack(new Attacks(  "Grenade Throw", 40.0, .1));
@@ -26,7 +29,7 @@ public class App{
 			// player.addSkill(new Skill("Focus",.5,100,"Crit Probability"));
 			// player.addSkill(new Skill("tbd",.5,-5,"Negative Attack"));
 
-		Battle battle = new Battle(player,enemy,this);
+		battle = new Battle(player,enemy,this);
         BackgroundFrame backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
 
             cards.add(battle, "Battle");
@@ -34,7 +37,7 @@ public class App{
             //cards.add(backgroundFrame, "Space");
 			frame.add(cards);
 
-			cardLayout.show(cards, "Space");
+			cardLayout.show(cards, "Battle");
 		int rowCount = 21;
 		int columnCount = 19; 
 		int tileSize = 32;
@@ -48,10 +51,25 @@ public class App{
 		frame.setVisible(true);
 			
 	}
+
+	public void startBattle(EnemyCombatant enemy){
+		if(battle != null){
+			cards.remove(battle);
+		}
+
+		battle = new Battle(player,enemy,this);
+		cards.add(battle, "Battle");
+		cards.revalidate();
+		cards.repaint();
+		cardLayout.show(cards,"Battle");
+	}
 	public void showCard(String cardName) {
 				cardLayout.show(cards, cardName);
 			}
-	
+	public void setEnemy(EnemyCombatant newEnemy){
+		enemy = newEnemy;
+	}
+
 	public static void main(String[] args) {	
 
 		new App();

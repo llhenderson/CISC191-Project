@@ -23,6 +23,12 @@ public abstract class Characters {
         this.items = other.getItems();
         this.skills = other.skills;
     }
+    //For enemy creation
+    public Characters(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats){
+        this.name = name;
+        this.moveSet = moveset;
+        this.stats = stats;
+    }
     //Primarily for Player class.
     public Characters(){        
         this.stats = new HashMap<String, Double>() {

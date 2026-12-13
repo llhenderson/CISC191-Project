@@ -1,26 +1,28 @@
-import java.util.ArrayList;
 import java.awt.Image;
+import java.util.ArrayList;
 
 public class EnemyShip extends AsteroidHunterShip
 {
-	private ArrayList<EnemyCombatant> enemies;
+	private EnemyCombatant enemy;
 	private int startX; // xPos of asteroid
 	private int startY; // yPos of asteroid
 	private final int tileSize = 32;
+	private App parent;
 	public boolean visible = true;
 	
-	public EnemyShip(ArrayList<EnemyCombatant> initEnemies, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
+	public EnemyShip(EnemyCombatant initEnemy, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight,App parent)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
-		this.enemies = initEnemies;
+		this.enemy= initEnemy;
 		this.visible = initVisible;
 		this.startX = initXPos;
 		this.startY = initYPos;
+		this.parent = parent;
 	}
 
-	public ArrayList<EnemyCombatant> getEnemies()
+	public EnemyCombatant getEnemies()
 	{
-		return this.enemies;
+		return this.enemy;
 	}
 
 	public void move()
@@ -102,20 +104,20 @@ public class EnemyShip extends AsteroidHunterShip
 		// }
 		if (playerEncounter(targetShip))
 		{
-			System.out.println("Target encountered");
+			//System.out.println("Target encountered");
+			
+			parent.setEnemy(this.getEnemies()); 
+			parent.startBattle(enemy); 
+			reset();
 			return 'D';
 		}
-		// if (Math.abs(targetShip.x_position - this.x_position) < 5 || Math.abs(targetShip.y_position - this.y_position) < 5)
-		// {
-			
-		// 	//updateDirection(currentDir);
-		// }
+		
 		// return 'D';
 		//this.visible = false;
 		// initiate battle
 		this.visible = true;
-		Astar.Pair enemyPair = new Astar.Pair(this.x_position, this.y_position);
-		Astar.Pair targetPair = new Astar.Pair(targetShip.x_position, targetShip.y_position);
+		Astar.Pair enemyPair = new Astar.Pair(this.y_position, this.x_position);
+		Astar.Pair targetPair = new Astar.Pair(targetShip.y_position, targetShip.x_position);
 		
 		// Return current direction EnemyShip must be
 		char currentDir = Astar.aStarAlgo(map, enemyPair, targetPair);
@@ -130,5 +132,12 @@ public class EnemyShip extends AsteroidHunterShip
 		// Make enemyShip image disappear from screen
 		// Make enemyShip explode and leave debris or make it explode and fade away
 		return true;
+	}
+	public boolean collision(Block a, Block asteroid)
+	{
+		return a.x_position < asteroid.x_position + asteroid.width &&
+			   a.x_position + a.width > asteroid.x_position &&
+			   a.y_position < asteroid.y_position + asteroid.height &&
+			   a.y_position + a.height > asteroid.y_position;
 	}
 }

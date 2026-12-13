@@ -3,6 +3,8 @@ import java.util.HashMap;
 public class Player extends Characters {
     //private HashMap<Block, Integer> items;
     private boolean turnOver = false;
+    private HashMap<String,Integer> items; 
+
     public Player() {
 
         super();

@@ -31,7 +31,7 @@ public class BackgroundFrame extends JPanel {
 
         if(!battle){
 
-        Map gamePanel = new Map();
+        Map gamePanel = new Map(parent);
         gamePanel.setOpaque(false);
         backgroundPanel.setOpaque(false);
 
