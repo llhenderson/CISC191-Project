@@ -1,26 +1,27 @@
-import java.util.ArrayList;
 import java.awt.Image;
 
 public class EnemyShip extends AsteroidHunterShip
 {
-	private ArrayList<EnemyCombatant> enemies;
+	private EnemyCombatant enemy;
 	private int startX; // xPos of asteroid
 	private int startY; // yPos of asteroid
 	private final int tileSize = 32;
-	public boolean visible = true;
+	private App parent;
+	public boolean visible = false;
 	
-	public EnemyShip(ArrayList<EnemyCombatant> initEnemies, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight)
+	public EnemyShip(EnemyCombatant initEnemy, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight,App parent)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
-		this.enemies = initEnemies;
+		this.enemy= initEnemy;
 		this.visible = initVisible;
 		this.startX = initXPos;
 		this.startY = initYPos;
+		this.parent = parent;
 	}
 
-	public ArrayList<EnemyCombatant> getEnemies()
+	public EnemyCombatant getEnemies()
 	{
-		return this.enemies;
+		return this.enemy;
 	}
 
 	public void move()
@@ -96,15 +97,17 @@ public class EnemyShip extends AsteroidHunterShip
 		// 	this.visible = false;
 		// 	return 'D';
 		// }
-		// if (playerEncounter(targetShip))
-		// {
-		// 	return 'D';
-		// }
-		// if (Math.abs(targetShip.x_position - this.x_position) < 5 || Math.abs(targetShip.y_position - this.y_position) < 5)
-		// {
+		if (playerEncounter(targetShip))
+		{
+			//System.out.println("Target encountered");
+			reset();
+			targetShip.reset();
+			parent.setEnemy(this.getEnemies()); 
+			parent.startBattle(enemy); 
 			
-		// 	//updateDirection(currentDir);
-		// }
+			return 'D';
+		}
+		
 		// return 'D';
 		//this.visible = false;
 		// initiate battle

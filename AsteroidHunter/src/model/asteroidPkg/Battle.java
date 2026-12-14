@@ -6,6 +6,8 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -14,6 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
+import java.util.HashSet;
 
 public class Battle extends JPanel{
     private boolean battle = false;
@@ -27,6 +30,7 @@ public class Battle extends JPanel{
     private double enemyCritProbability;
     private boolean active = true;
     private App parent;
+    private final List<Timer> pendingTimers = new ArrayList<>();
     // public boolean isActive() {
     //     return active;
     // }
@@ -36,16 +40,42 @@ public class Battle extends JPanel{
     // public void setInactive() {
     //     this.active = false;
     // 
-    public void endOfBattle(JLabel messageLabel,Player player, EnemyCombatant enemy){
+    public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
 
         messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
-        player.gainExperience(enemy.getExperience());
-        Timer wait = new Timer(1000, event -> {
-                        messageLabel.setText(player.getName() + " Has gained " + enemy.getExperience());
-                        });
+
+        boolean levelUp =player.gainExperience(enemy.getExperience());
+
+        Timer wait = trackTimer(new Timer(1000, event -> {
+                        String endOfBattleText = player.getName() + " Has gained " + enemy.getExperience();
+                        if(levelUp){
+                            endOfBattleText += "Player has leveled up to " + player.getLevel() + "!";
+                        }
+                        messageLabel.setText(endOfBattleText);
+                        
+                        }));
                     wait.setRepeats(false);
-                    wait.start();
+                    startTrackedTimer(wait);
+        Timer exit = trackTimer(new Timer(5, event -> {
+            System.out.println("");
+        }));
+        exit.setRepeats(false);
+        startTrackedTimer(exit);
     }
+    private Timer trackTimer(Timer timer){
+        pendingTimers.add(timer);
+        timer.addActionListener(event -> pendingTimers.remove(timer));
+        return timer;
+    }
+
+    private void startTrackedTimer(Timer timer){
+        if(!pendingTimers.contains(timer)) {
+            pendingTimers.add(timer);
+        }
+        timer.start();
+    }
+
+
     public String useSkill(Characters target, Skill skill){
         Random random = new Random();
         double number = random.nextDouble();
@@ -70,11 +100,21 @@ public class Battle extends JPanel{
         }
         return null;
     }
+
+    public void cancelBattle() {
+        for(Timer timer : pendingTimers) {
+            timer.stop();
+        }
+        pendingTimers.clear();
+        player.resetTurn();
+    }
     public Battle(Player player,EnemyCombatant enemy,App parent) {
     this.parent = parent;
+    this.player = player;
     playerPower = player.getStats().get("Power");
     playerDefense = player.getStats().get("Defense");
     enemyDefense = enemy.getStats().get("Defense");
+    enemyPower = enemy.getStats().get("Power");
 
 
     setLayout(new BorderLayout());
@@ -101,8 +141,9 @@ public class Battle extends JPanel{
         JLabel playerName = new JLabel(player.getName());
         playerName.setFont(new Font("Arial",Font.BOLD,24));
         playerName.setForeground(Color.WHITE);
-        JProgressBar playerHP = new JProgressBar(0,100);
-        playerHP.setValue(100);
+        int maxHealth = player.getStats().get("Health").intValue();
+        JProgressBar playerHP = new JProgressBar(0,maxHealth);
+        playerHP.setValue(maxHealth);
         playerHP.setStringPainted(true);
         JPanel playerHPPanel = new JPanel(new BorderLayout());
         playerHPPanel.setOpaque(false);
@@ -125,16 +166,16 @@ public class Battle extends JPanel{
         cards.setOpaque(false);
 
         //timer to delay the effect of enemy attack so that the player can see the result of their attack first.
-        Timer timer = new Timer(5000, event -> {
+        Timer timer = trackTimer(new Timer(5000, event -> {
                     playerHP.setValue(player.getStats().get("Health").intValue());
                     player.changeTurn();
-                    });
+                    }));
         timer.setRepeats(false);
 
-        Timer timer2 = new Timer(2000, event -> {
+        Timer timer2 = trackTimer(new Timer(2000, event -> {
                     enemyHP.setValue(enemy.getStats().get("Health").intValue());
-                    });
-        timer.setRepeats(false);
+                    }));
+        timer2.setRepeats(false);
 
         JPanel options = new JPanel(new GridLayout(2,2));
         GridBagConstraints gbc = new GridBagConstraints();
@@ -142,7 +183,7 @@ public class Battle extends JPanel{
         JPanel blankPanel = new JPanel();
         blankPanel.setOpaque(false);
         topPanel.add(blankPanel);
-
+        
         options.setOpaque(false);
         //gbc.gridx = 1;
         //gbc.gridy = 0;
@@ -171,6 +212,48 @@ public class Battle extends JPanel{
         itemOption.setBackground(new Color(12,12,24));
         options.add(itemOption,gbc);
 
+        JPanel inventoryPanel =new JPanel(new GridLayout(0,1));
+        for(java.util.Map.Entry<String,Integer> entry : player.getHealthItems().entrySet()){
+            JButton healthButton = new JButton("<html><center>" + entry.getKey()+"<br><br>" + entry.getValue());
+            healthButton.addActionListener(e -> {
+                //player.useItem(player.getHealthItems(),entry.getKey());
+                //playerHP.setValue(player.getStats().get("Health").intValue());
+                 if(!player.isTurnOver()){
+                    player.changeTurn();
+                    //messageLabel.setText(useItem(player,skillMove));
+                    
+                        if(player.useItem(player.getHealthItems(),entry.getKey())){
+                            messageLabel.setText("Player uses " +entry.getKey());
+                            playerHP.setValue(player.getStats().get("Health").intValue());
+                        }else{
+                            messageLabel.setText("You don't have this item");
+                        }
+
+            
+                    
+                    // enemy attack
+
+                    
+                    startTrackedTimer(timer2);
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
+                    Timer timer3 = trackTimer(new Timer(4000, event -> {
+                        messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
+                        }));
+                    timer3.setRepeats(false);
+                    startTrackedTimer(timer3);
+                    startTrackedTimer(timer);
+                    
+                    
+                }
+            });
+            inventoryPanel.add(healthButton);
+            JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> {
+            cardLayout.show(cards,"Options");
+        });
+        inventoryPanel.add(backButton);
+        }
+        
         //gbc.gridx = 2;
         //gbc.gridy = 0;
         Image retreatImage = new ImageIcon("../resources/button-retreat.png").getImage().getScaledInstance(150,100, Image.SCALE_SMOOTH);
@@ -178,11 +261,13 @@ public class Battle extends JPanel{
 
         retreatOption.addActionListener(e -> {
             messageLabel.setText("Tactical Withdrawal initiated");
-            Timer retreatTimer = new Timer(2000, event -> {
+            cancelBattle();
+            Timer retreatTimer = trackTimer(new Timer(2000, event -> {
+                
                 parent.showCard("Space");
-                });
+                }));
             retreatTimer.setRepeats(false);
-            retreatTimer.start();
+            startTrackedTimer(retreatTimer);
         });
         retreatOption.setBorder(BorderFactory.createEmptyBorder());
         retreatOption.setBackground(new Color(12,12,24));
@@ -207,16 +292,16 @@ public class Battle extends JPanel{
             
                     
                     // enemy attack
-
-                    timer2.start();
+                    startTrackedTimer(timer2);
                     
                     Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
-                    Timer timer3 = new Timer(4000, event -> {
+                    Timer timer3 = trackTimer(new Timer(4000, event -> {
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
-                        });
+                        }));
                     timer3.setRepeats(false);
-                    timer3.start();
-                    timer.start();  
+                    startTrackedTimer(timer3);
+                    startTrackedTimer(timer);
+                    
                     
                 }
 
@@ -243,6 +328,7 @@ public class Battle extends JPanel{
             cardLayout.show(cards,"Options");
         });
         attackOptions.add(backButton);
+        
 
         JButton backButtonskills = new JButton("Back");
         backButtonskills.addActionListener(e -> {
@@ -259,7 +345,10 @@ public class Battle extends JPanel{
             JButton moveButton = new JButton(move.getName());
             
             moveButton.addActionListener(e-> {
-                
+                if(player.isTurnOver()){
+                    return;
+                }
+                player.changeTurn();
                 Attacks playerAttack = player.attack(enemy,move,enemyDefense,playerPower,playerCritProbability);
 
                 if(player.wonBattle(player,enemy)){
@@ -276,28 +365,27 @@ public class Battle extends JPanel{
                     //player.addItem(new Block("/model/resources/HealthItemImage.png",0,0,0,0));
                     //change background panel to asteroid belt.
                     endOfBattle(messageLabel, player, enemy);
-                    Timer timerSpace = new Timer(4000, event2 -> {
+                    Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
                         parent.showCard("Space");
-                    });
+                    }));
                     timerSpace.setRepeats(false);
-                    timerSpace.start();
+                    startTrackedTimer(timerSpace);
 
-                } else if(!player.isTurnOver()){
-                    player.changeTurn();
+                } else{
                     
                     // enemy attack
                     
                     messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
-
-                    timer2.start();
+                    startTrackedTimer(timer2);
                     
-                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,playerPower,0.0);
-                    Timer timer3 = new Timer(4000, event -> {
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
+                    Timer timer3 = trackTimer(new Timer(4000, event -> {
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
-                        });
+                        }));
                     timer3.setRepeats(false);
-                    timer3.start();
-                    timer.start();  
+                    startTrackedTimer(timer3);
+                    startTrackedTimer(timer);
+                    
                     
                 }
             });
@@ -314,8 +402,12 @@ public class Battle extends JPanel{
         attackOption.addActionListener(e -> {
             cardLayout.show(cards,"Moves");
         });
+        itemOption.addActionListener(e ->{
+            cardLayout.show(cards,"Inventory");
+        });
         cards.add(attackOptions,"Moves");
         cards.add(skillOptions,"Skill");
+        cards.add(inventoryPanel,"Inventory");
 
         bottomPanel.add(playerHPPanel,BorderLayout.NORTH);
         

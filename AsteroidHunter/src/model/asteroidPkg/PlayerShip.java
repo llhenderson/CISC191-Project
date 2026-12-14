@@ -106,6 +106,7 @@ public class PlayerShip extends AsteroidHunterShip
 		{
 			if (collision(this, healthItem))
 			{
+				
 				itemCollected = healthItem;
 				this.pickupItem(itemCollected);
 			}
@@ -147,6 +148,7 @@ public class PlayerShip extends AsteroidHunterShip
 
 	public void pickupItem(Block gameItem)
 	{
+		
 		player.pickupItem(gameItem);
 	}
 

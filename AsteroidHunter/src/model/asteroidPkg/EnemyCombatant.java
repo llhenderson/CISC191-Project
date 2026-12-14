@@ -11,8 +11,8 @@ public class EnemyCombatant extends Characters {
     public EnemyCombatant(EnemyCombatant other){
         super(other);
     }
-    public EnemyCombatant(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats, HashMap<Block, Integer> items,int level,ArrayList<Skill> skills){
-        super(name,moveset,stats,items,level,skills);
+    public EnemyCombatant(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats){
+        super(name,moveset,stats);
     }
 
     public Double min_max_helper(Attacks attack, Player player, EnemyCombatant enemy, int activePlayer,int depth){
@@ -74,7 +74,7 @@ public class EnemyCombatant extends Characters {
         return attack;
     }
     public double getExperience() {
-        return level * 5;
+        return getStats().get("Experience");
     }
     
 }

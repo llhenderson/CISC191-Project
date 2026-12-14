@@ -23,6 +23,12 @@ public abstract class Characters {
         this.items = other.getItems();
         this.skills = other.skills;
     }
+    //For enemy creation
+    public Characters(String name, ArrayList<Attacks>moveset, HashMap<String, Double> stats){
+        this.name = name;
+        this.moveSet = moveset;
+        this.stats = stats;
+    }
     //Primarily for Player class.
     public Characters(){        
         this.stats = new HashMap<String, Double>() {
@@ -36,7 +42,7 @@ public abstract class Characters {
         };
         this.level = 1;
         this.items = new HashMap<>();
-        Attacks attack = new Attacks("Light Saber Slash", 10 * stats.get("Power"),.5);
+        Attacks attack = new Attacks("Light Saber Slash",stats.get("Power"),.5);
         this.moveSet = new ArrayList<>();
         this.moveSet.add(attack);
         this.skills = new ArrayList<>();             
@@ -60,21 +66,33 @@ public abstract class Characters {
         stats.put("Health",stats.get("Health") + 10);
         stats.put("Power",stats.get("Power") + .1);
         stats.put("Defense",stats.get("Defense") + .1);
+        System.out.println("leveled up");
     }
 
-    public void gainExperience(double experience) {
+    public boolean gainExperience(double experience) {
         stats.put("Experience",stats.get("Experience") + experience);
         if(stats.get("Experience") >= 100) {
             levelUp();
             stats.put("Experience",stats.get("Experience") - 100);
+            return true;
         }
+        return false;
     }
 
     public void useItem(Block item){
         if(items.containsKey(item) && items.get(item) > 0){
-            getStats().put("Health",getStats().get("Health") + 30);
+            getStats().put("Health",getStats().get("Health") + 10);
             items.put(item,items.get(item) -1);
         }
+    }
+       public boolean useItem(HashMap<String,Integer> map, String key){
+        if(map.containsKey(key) && map.get(key) > 0){
+            
+            getStats().put("Health",getStats().get("Health") + 10);
+            map.put(key,map.get(key) -1);
+            return true;
+        }
+        return false;
     }
 
     /** GETTERS*/

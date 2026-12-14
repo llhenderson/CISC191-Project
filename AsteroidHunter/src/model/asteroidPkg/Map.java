@@ -36,6 +36,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 
 	private JProgressBar shipHealthBar;
 	
+	private App parent;
 	// private JLabel EnemyShipImageUpLabel;
 	// private JLabel EnemyShipImageDownLabel;
 	// private JLabel EnemyShipImageRightLabel;
@@ -95,15 +96,15 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	HashSet<EnemyShip> enemyShips;
 	PlayerShip playerShip;
 	EnemyShip enemyShip;
-	Player pilot = new Player();
+	Player pilot;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 	
 	Timer gameLoop;
-	Map() {
-
-			
+	Map(App parent,Player player) {
+			this.parent = parent;
+			this.pilot = player;
 			setPreferredSize(new Dimension(boardWidth, boardHeight));
 			//pulling the image for the space background
 			java.net.URL imageUrl = getClass().getResource("resources/Space.png");
@@ -133,12 +134,24 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			gameLoop = new Timer(60, this);
 			gameLoop.start();
 	} 
+	void pauseGameLoop() {
+		gameLoop.stop();
+	}
+
+	void resumeGameLoop() {
+		if (!gameLoop.isRunning()) {
+			gameLoop.start();
+		}
+	}
+
 	public void loadMap(String[] tileMap) {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
+		ArrayList<EnemyCombatant> createdEnemies = new EnemyCreation().getListOfEnemies();
+		int nextEnemy = 0;
 		for(int r = 0; r < rowCount; r++ ) {
 			for(int c=0; c < columnCount; c++) {
 				String row = tileMap[r];
@@ -163,15 +176,23 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// Use Math.random to give E random set of coordinates
 				// Make sure random coords is next to asteroid image
 				if(tileType == 'E') {
-					enemyShip = new EnemyShip(enemies, true, EnemyShipImageDown, x, y, tileSize, tileSize);
+					EnemyCombatant combatant = createdEnemies.get(nextEnemy++);
+					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
 					enemyShips.add(enemyShip);
-					convertedMap[x][y] = 0;
 				}
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
 				}
 			}
 		}
+		//Inserts EnemyCombatants into map 1
+		EnemyCreation listOfEnemies = new EnemyCreation();
+		ArrayList<EnemyShip> convertedEnemyShip= new ArrayList<>(enemyShips);
+		//Inserts the enemyCombatant from list
+		//In this case a level 1 enemy
+		//convertedEnemyShip.get(0).getEnemies().add(listOfEnemies.getListOfEnemies().get(0));
+		//level 2 enemy
+		//convertedEnemyShip.get(1).getEnemies().add(listOfEnemies.getListOfEnemies().get(1));
 	}
 	public void paintComponent(java.awt.Graphics g) {
 		super.paintComponent(g);
@@ -186,10 +207,10 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
 		for(EnemyShip enemyShip : enemyShips) {
-			g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			// if (enemyShip.visible) {
-			// 	g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			// }
+			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
+				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			}
 		}
 	}
     @Override 
@@ -197,8 +218,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 			{
-				double distance = Math.hypot(Math.abs(playerShip.y_position - enemyShip.y_position), Math.abs(playerShip.x_position - enemyShip.x_position));
-				if (distance < 8.0 * tileSize) 
+				if(enemyShip.getEnemies().getStats().get("Health") >0) 
 				{
 					// if (enemyShip.playerEncounter(playerShip))
 					// {

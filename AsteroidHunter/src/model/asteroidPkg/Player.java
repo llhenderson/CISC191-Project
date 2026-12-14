@@ -1,18 +1,30 @@
 
 import java.util.HashMap;
+import java.awt.Image;
 public class Player extends Characters {
     //private HashMap<Block, Integer> items;
     private boolean turnOver = false;
+    private HashMap<Image,Integer> item_map; 
+    private HashMap<String,Integer> healthItems = new HashMap<>();
     public Player() {
-
         super();
+        healthItems.put("Health Item",1);
+        
     }
    
     Player(Player other){
         super(other);
     }
     
+    public HashMap<String,Integer> getHealthItems(){
+        return healthItems;
+    }
     public void pickupItem(Block gameItem){
+        if(getHealthItems().containsKey("Health Item")){
+            getHealthItems().put("Health Item", getHealthItems().get("Health Item") + 1);
+        } else {
+            getHealthItems().put("Health Item", 1);
+        }
         if(getItems().containsKey(gameItem)){
             getItems().put(gameItem, getItems().get(gameItem) + 1);
         } else {
@@ -34,5 +46,8 @@ public class Player extends Characters {
     }
     public boolean isTurnOver(){
         return turnOver;
+    }
+    public void resetTurn(){
+        turnOver = false;
     }
 }

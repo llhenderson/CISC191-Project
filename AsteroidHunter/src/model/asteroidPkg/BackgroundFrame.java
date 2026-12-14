@@ -11,6 +11,7 @@ public class BackgroundFrame extends JPanel {
     private boolean attacking = false;
     private Player player;
     private App parent;
+    private Map gamePanel;
     public BackgroundFrame(String path,boolean battle, Player player,App parent) {
         this.player = player;
         this.parent = parent;
@@ -31,7 +32,7 @@ public class BackgroundFrame extends JPanel {
 
         if(!battle){
 
-        Map gamePanel = new Map();
+        gamePanel = new Map(parent,player);
         gamePanel.setOpaque(false);
         backgroundPanel.setOpaque(false);
 
@@ -45,6 +46,24 @@ public class BackgroundFrame extends JPanel {
             // setLocationRelativeTo(null);
         }   
         add(backgroundPanel, BorderLayout.CENTER);
+    }
+
+    void pauseGameLoop() {
+        if (gamePanel != null) {
+            gamePanel.pauseGameLoop();
+        }
+    }
+
+    void resumeGameLoop() {
+        if (gamePanel != null) {
+            gamePanel.resumeGameLoop();
+        }
+    }
+
+    void requestGameFocus() {
+        if (gamePanel != null) {
+            gamePanel.requestFocusInWindow();
+        }
     }
     
 }
