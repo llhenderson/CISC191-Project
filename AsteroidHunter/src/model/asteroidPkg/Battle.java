@@ -41,11 +41,13 @@ public class Battle extends JPanel{
     //     this.active = false;
     // 
     public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
-
+        if(player.getStats().get("Health") <= 0){
+            messageLabel.setText(enemy.getName() + " has defeated " + player.getName());
+        }else{
         messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
 
         boolean levelUp =player.gainExperience(enemy.getExperience());
-
+        
         Timer wait = trackTimer(new Timer(1000, event -> {
                         String endOfBattleText = player.getName() + " Has gained " + enemy.getExperience();
                         if(levelUp){
@@ -56,6 +58,7 @@ public class Battle extends JPanel{
                         }));
                     wait.setRepeats(false);
                     startTrackedTimer(wait);
+        }
         Timer exit = trackTimer(new Timer(5, event -> {
             System.out.println("");
         }));
@@ -352,7 +355,7 @@ public class Battle extends JPanel{
                 Attacks playerAttack = player.attack(enemy,move,enemyDefense,playerPower,playerCritProbability);
 
                 if(player.wonBattle(player,enemy)){
-                    //** CLEANUP */
+                    //Cleanup
                     playerPower = 0;
                     playerDefense = 0;
                     playerCritProbability = 0;
@@ -362,7 +365,7 @@ public class Battle extends JPanel{
                     active = true;
 
 
-                    //player.addItem(new Block("/model/resources/HealthItemImage.png",0,0,0,0));
+                    
                     //change background panel to asteroid belt.
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
@@ -371,7 +374,27 @@ public class Battle extends JPanel{
                     timerSpace.setRepeats(false);
                     startTrackedTimer(timerSpace);
 
-                } else{
+                } else if(player.getStats().get("Health") <= 0){
+                     //Cleanup
+                    playerPower = 0;
+                    playerDefense = 0;
+                    playerCritProbability = 0;
+                    enemyPower = 0;
+                    enemyDefense = 0;
+                    enemyCritProbability = 0;
+                    active = true;
+
+                    endOfBattle(messageLabel,player,enemy);
+
+                    Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
+                        parent.showCard("Space");
+                    }));
+                    timerSpace.setRepeats(false);
+                    startTrackedTimer(timerSpace);
+                }
+                
+                
+                else{
                     
                     // enemy attack
                     

@@ -66,7 +66,7 @@ public abstract class Characters {
         stats.put("Health",stats.get("Health") + 10);
         stats.put("Power",stats.get("Power") + .1);
         stats.put("Defense",stats.get("Defense") + .1);
-        System.out.println("leveled up");
+        
     }
 
     public boolean gainExperience(double experience) {
