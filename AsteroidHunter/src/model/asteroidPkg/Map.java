@@ -134,6 +134,16 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			gameLoop = new Timer(60, this);
 			gameLoop.start();
 	} 
+	void pauseGameLoop() {
+		gameLoop.stop();
+	}
+
+	void resumeGameLoop() {
+		if (!gameLoop.isRunning()) {
+			gameLoop.start();
+		}
+	}
+
 	public void loadMap(String[] tileMap) {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
@@ -198,10 +208,10 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
 		for(EnemyShip enemyShip : enemyShips) {
-			g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			// if (enemyShip.visible) {
-			// 	g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			// }
+			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
+				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			}
 		}
 	}
     @Override 
@@ -217,7 +227,9 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// 	System.out.println("Encounter");
 				// 	break;
 				// }
+				if(enemyShip.getEnemies().getStats().get("Health") >0){
 				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
+				
 				if(newDir =='U') {
 					enemyShip.image = EnemyShipImageUp;
 				}else if(newDir =='D') {
@@ -232,6 +244,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
 			
 				repaint();
+				}
 			}
 		}
 		repaint();

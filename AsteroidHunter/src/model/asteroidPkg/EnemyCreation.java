@@ -15,6 +15,7 @@ public class EnemyCreation {
             put("Power", 0.75);
             put("Defense", 0.50);
             put("level",1.0);
+            put("Experience", 100.0);
         }}
         );
         listOfEnemies.add(enemylevel1);
@@ -30,6 +31,7 @@ public class EnemyCreation {
             put("Power", 0.85);
             put("Defense", 0.60);
             put("level",1.0);
+            put("Experience",100.0);
         }}
         );
         listOfEnemies.add(enemylevel2);

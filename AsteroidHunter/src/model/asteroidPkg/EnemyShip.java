@@ -1,5 +1,4 @@
 import java.awt.Image;
-import java.util.ArrayList;
 
 public class EnemyShip extends AsteroidHunterShip
 {
@@ -8,7 +7,7 @@ public class EnemyShip extends AsteroidHunterShip
 	private int startY; // yPos of asteroid
 	private final int tileSize = 32;
 	private App parent;
-	public boolean visible = true;
+	public boolean visible = false;
 	
 	public EnemyShip(EnemyCombatant initEnemy, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight,App parent)
 	{
@@ -105,10 +104,11 @@ public class EnemyShip extends AsteroidHunterShip
 		if (playerEncounter(targetShip))
 		{
 			//System.out.println("Target encountered");
-			
+			reset();
+			targetShip.reset();
 			parent.setEnemy(this.getEnemies()); 
 			parent.startBattle(enemy); 
-			reset();
+			
 			return 'D';
 		}
 		
@@ -133,6 +133,7 @@ public class EnemyShip extends AsteroidHunterShip
 		// Make enemyShip explode and leave debris or make it explode and fade away
 		return true;
 	}
+
 	public boolean collision(Block a, Block asteroid)
 	{
 		return a.x_position < asteroid.x_position + asteroid.width &&

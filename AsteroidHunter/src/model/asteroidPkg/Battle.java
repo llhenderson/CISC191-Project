@@ -6,6 +6,8 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridLayout;
 import java.awt.Image;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -14,8 +16,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 
 public class Battle extends JPanel{
     private boolean battle = false;
@@ -39,16 +40,27 @@ public class Battle extends JPanel{
     // public void setInactive() {
     //     this.active = false;
     // 
-    public void endOfBattle(JLabel messageLabel,Player player, EnemyCombatant enemy){
+    public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
 
         messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
-        player.gainExperience(enemy.getExperience());
+
+        boolean levelUp =player.gainExperience(enemy.getExperience());
+
         Timer wait = trackTimer(new Timer(1000, event -> {
-                        messageLabel.setText(player.getName() + " Has gained " + enemy.getExperience());
+                        String endOfBattleText = player.getName() + " Has gained " + enemy.getExperience();
+                        if(levelUp){
+                            endOfBattleText += "Player has leveled up to " + player.getLevel() + "!";
+                        }
+                        messageLabel.setText(endOfBattleText);
+                        
                         }));
                     wait.setRepeats(false);
-                    
                     startTrackedTimer(wait);
+        Timer exit = trackTimer(new Timer(5, event -> {
+            System.out.println("");
+        }));
+        exit.setRepeats(false);
+        startTrackedTimer(exit);
     }
     private Timer trackTimer(Timer timer){
         pendingTimers.add(timer);
@@ -102,6 +114,7 @@ public class Battle extends JPanel{
     playerPower = player.getStats().get("Power");
     playerDefense = player.getStats().get("Defense");
     enemyDefense = enemy.getStats().get("Defense");
+    enemyPower = enemy.getStats().get("Power");
 
 
     setLayout(new BorderLayout());
@@ -199,9 +212,9 @@ public class Battle extends JPanel{
         itemOption.setBackground(new Color(12,12,24));
         options.add(itemOption,gbc);
 
-        JPanel inventoryPanel =new JPanel(new GridLayout());
+        JPanel inventoryPanel =new JPanel(new GridLayout(0,1));
         for(java.util.Map.Entry<String,Integer> entry : player.getHealthItems().entrySet()){
-            JButton healthButton = new JButton(entry.getKey());
+            JButton healthButton = new JButton("<html><center>" + entry.getKey()+"<br><br>" + entry.getValue());
             healthButton.addActionListener(e -> {
                 //player.useItem(player.getHealthItems(),entry.getKey());
                 //playerHP.setValue(player.getStats().get("Health").intValue());
@@ -234,7 +247,11 @@ public class Battle extends JPanel{
                 }
             });
             inventoryPanel.add(healthButton);
-            
+            JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> {
+            cardLayout.show(cards,"Options");
+        });
+        inventoryPanel.add(backButton);
         }
         
         //gbc.gridx = 2;
@@ -311,6 +328,7 @@ public class Battle extends JPanel{
             cardLayout.show(cards,"Options");
         });
         attackOptions.add(backButton);
+        
 
         JButton backButtonskills = new JButton("Back");
         backButtonskills.addActionListener(e -> {
@@ -327,7 +345,10 @@ public class Battle extends JPanel{
             JButton moveButton = new JButton(move.getName());
             
             moveButton.addActionListener(e-> {
-                
+                if(player.isTurnOver()){
+                    return;
+                }
+                player.changeTurn();
                 Attacks playerAttack = player.attack(enemy,move,enemyDefense,playerPower,playerCritProbability);
 
                 if(player.wonBattle(player,enemy)){
@@ -350,15 +371,14 @@ public class Battle extends JPanel{
                     timerSpace.setRepeats(false);
                     startTrackedTimer(timerSpace);
 
-                } else if(!player.isTurnOver()){
-                    player.changeTurn();
+                } else{
                     
                     // enemy attack
                     
                     messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
                     startTrackedTimer(timer2);
                     
-                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,playerPower,0.0);
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
                     Timer timer3 = trackTimer(new Timer(4000, event -> {
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
                         }));

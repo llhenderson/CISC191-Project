@@ -74,7 +74,7 @@ public class EnemyCombatant extends Characters {
         return attack;
     }
     public double getExperience() {
-        return level * 5;
+        return getStats().get("Experience");
     }
     
 }
