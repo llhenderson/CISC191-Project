@@ -28,14 +28,8 @@ public class EnemyShip extends AsteroidHunterShip
 		this.x_position += this.velocityX;
 		this.y_position += this.velocityY;
 	}
-	
-	public void move2(int velocityX, int velocityY)
-	{
-		this.x_position += this.velocityX;
-		this.y_position += this.velocityY;
-	}
 
-	public void updateVelocity(char direction)
+	public void updateVelocity()
 	{
 		if (this.direction == 'U')
 		{
@@ -57,18 +51,13 @@ public class EnemyShip extends AsteroidHunterShip
 			this.velocityX = tileSize / 6; 
 			this.velocityY = 0;
 		}
-		// else
-		// {
-		// 	this.velocityX = 0;
-		// 	this.velocityY = 0;
-		// }
 	}
 
 	public void updateDirection(char direction)
 	{
 		this.direction = direction;
-		// updateVelocity();
-		// move();
+		updateVelocity();
+		move();
 	}
 
 	public boolean playerEncounter(PlayerShip target)
@@ -77,6 +66,14 @@ public class EnemyShip extends AsteroidHunterShip
 			   this.x_position + this.width > target.x_position &&
 			   this.y_position < target.y_position + target.height &&
 			   this.y_position + this.height > target.y_position;
+	}
+
+	public boolean collision(Block a, Block b)
+	{
+		return a.x_position < b.x_position + b.width &&
+			   a.x_position + a.width > b.x_position &&
+			   a.y_position < b.y_position + b.height &&
+			   a.y_position + a.height > b.y_position;
 	}
 
 	public void reset()
@@ -88,23 +85,21 @@ public class EnemyShip extends AsteroidHunterShip
 
 	public char chasePlayerShip(int map[][], PlayerShip targetShip)
 	{
-		if (targetShip.isDefeated() == true)
-		{
-			//this.visible = false;
-			System.out.println("Target defeated");
-			reset();
-			return 'D';
-		}
+		// if (targetShip.isDefeated() == true)
+		// {
+		// 	//this.visible = false;
+		// 	reset();
+		// 	return 'D';
+		// }
 		// if (isDefeated())
 		// {
 		// 	this.visible = false;
 		// 	return 'D';
 		// }
-		if (playerEncounter(targetShip))
-		{
-			System.out.println("Target encountered");
-			return 'D';
-		}
+		// if (playerEncounter(targetShip))
+		// {
+		// 	return 'D';
+		// }
 		// if (Math.abs(targetShip.x_position - this.x_position) < 5 || Math.abs(targetShip.y_position - this.y_position) < 5)
 		// {
 			
@@ -114,8 +109,14 @@ public class EnemyShip extends AsteroidHunterShip
 		//this.visible = false;
 		// initiate battle
 		this.visible = true;
-		Astar.Pair enemyPair = new Astar.Pair(this.x_position, this.y_position);
-		Astar.Pair targetPair = new Astar.Pair(targetShip.x_position, targetShip.y_position);
+
+		int enemyRow = this.y_position / tileSize;
+		int enemyCol = this.x_position / tileSize;
+		int targetRow = targetShip.y_position / tileSize;
+		int targetCol = targetShip.x_position / tileSize;
+
+		Astar.Pair enemyPair = new Astar.Pair(enemyRow, enemyCol);
+		Astar.Pair targetPair = new Astar.Pair(targetRow, targetCol);
 		
 		// Return current direction EnemyShip must be
 		char currentDir = Astar.aStarAlgo(map, enemyPair, targetPair);

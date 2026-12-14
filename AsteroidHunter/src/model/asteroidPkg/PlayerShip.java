@@ -130,12 +130,12 @@ public class PlayerShip extends AsteroidHunterShip
 			   this.y_position + this.height > enemy.y_position;
 	}
 
-	public boolean collision(Block a, Block asteroid)
+	public boolean collision(Block a, Block b)
 	{
-		return a.x_position < asteroid.x_position + asteroid.width &&
-			   a.x_position + a.width > asteroid.x_position &&
-			   a.y_position < asteroid.y_position + asteroid.height &&
-			   a.y_position + a.height > asteroid.y_position;
+		return a.x_position < b.x_position + b.width &&
+			   a.x_position + a.width > b.x_position &&
+			   a.y_position < b.y_position + b.height &&
+			   a.y_position + a.height > b.y_position;
 	}
 
 	public void reset()

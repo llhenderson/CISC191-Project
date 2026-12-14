@@ -127,18 +127,26 @@ public class Astar
 
         if (p1.first - p2.first == 1 && p1.second - p2.second == 0)
         {
+            System.out.println("P1: " + p1.first + " " + p1.second);
+            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'U';
         }
         else if (p1.first - p2.first == -1 && p1.second - p2.second == 0)
         {
+            System.out.println("P1: " + p1.first + " " + p1.second);
+            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'D';
         }
         else if (p1.first - p2.first == 0 && p1.second - p2.second == 1)
         {
+            System.out.println("P1: " + p1.first + " " + p1.second);
+            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'L';
         }
         else if (p1.first - p2.first == 0 && p1.second - p2.second == -1)
         {
+            System.out.println("P1: " + p1.first + " " + p1.second);
+            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'R';
         }
         return 'X';
@@ -215,9 +223,6 @@ public class Astar
         // Put starting cell on open list and set its "f" as 0
         openList.offer(new Node(0, i, j));
 
-        // Initialize boolean as false since target is not reached
-        boolean foundTarget = false;
-
         char direction = 'N';
 
         while (!openList.isEmpty())
@@ -262,15 +267,10 @@ public class Astar
                         cellDetails[newRow][newCol].parent_i = i;
                         cellDetails[newRow][newCol].parent_j = j;
 
-                        //System.out.println("The target cell is found"); //
-
                         direction = tracePath(cellDetails, target);
-
-                        foundTarget = true;
 
                         if (direction == 'U')
                         {
-                            
                             return 'U';
                         }
                         else if (direction == 'D')
@@ -332,9 +332,9 @@ public class Astar
         };
         
         // Source is left-most bottom-most corner
-        Pair source = new Pair(8, 0);
+        Pair source = new Pair(2, 4);
 
-        Pair target = new Pair(0, 0);
+        Pair target = new Pair(3, 4);
 
         char dir = aStarAlgo(grid, source, target);
 

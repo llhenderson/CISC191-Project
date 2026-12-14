@@ -163,14 +163,13 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				// Use Math.random to give E random set of coordinates
 				// Make sure random coords is next to asteroid image
 				if(tileType == 'E') {
-					enemyShip = new EnemyShip(enemies, false, EnemyShipImageDown, x, y, tileSize, tileSize);
+					enemyShip = new EnemyShip(enemies, true, EnemyShipImageDown, x, y, tileSize, tileSize);
 					enemyShips.add(enemyShip);
 					convertedMap[x][y] = 0;
 				}
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
 				}
-				//Make conditions for other characters
 			}
 		}
 	}
@@ -197,49 +196,47 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	public void actionPerformed(ActionEvent e) {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
-		{
-			double distance = Math.hypot(Math.abs(playerShip.x_position - enemyShip.x_position), Math.abs(playerShip.y_position - enemyShip.y_position));
-			if (distance < 5.0 * tileSize) 
 			{
-				// if (enemyShip.playerEncounter(playerShip))
-				// {
-				// 	System.out.println("Encounter");
-				// 	break;
-				// }
-				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
-				if(newDir =='U') {
-					System.out.println("Direction is " + enemyShip.direction);
-					enemyShip.image = EnemyShipImageUp;
-				}else if(newDir =='D') {
-					System.out.println("Direction is " + enemyShip.direction);
-					enemyShip.image = EnemyShipImageDown;
-				}else if(newDir =='R') {
-					System.out.println("Direction is " + enemyShip.direction);
-					enemyShip.image = EnemyShipImageRight;
-				}else if(newDir =='L') {
-					System.out.println("Direction is " + enemyShip.direction);
-					enemyShip.image = EnemyShipImageLeft;
+				double distance = Math.hypot(Math.abs(playerShip.y_position - enemyShip.y_position), Math.abs(playerShip.x_position - enemyShip.x_position));
+				if (distance < 8.0 * tileSize) 
+				{
+					// if (enemyShip.playerEncounter(playerShip))
+					// {
+					// 	//initiate battle
+					// 	break;
+					// }
+					char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
+					if(newDir =='U') {
+						enemyShip.image = EnemyShipImageUp;
+					}else if(newDir =='D') {
+						enemyShip.image = EnemyShipImageDown;
+					}else if(newDir =='R') {
+						enemyShip.image = EnemyShipImageRight;
+					}else if(newDir =='L') {
+						enemyShip.image = EnemyShipImageLeft;
+					}
+					enemyShip.updateDirection(newDir);
+					for (Block asteroid : asteroids)
+					{
+						if (enemyShip.collision(enemyShip, asteroid))
+				   		{
+					    	if (enemyShip.direction == 'U') {
+					    		enemyShip.y_position -= enemyShip.velocityY;
+				        	}
+				        	else if (enemyShip.direction == 'D') {
+					        	enemyShip.y_position -= enemyShip.velocityY;
+				        	}
+				        	else if (enemyShip.direction == 'L') {
+					        	enemyShip.x_position -= enemyShip.velocityX;
+				        	}
+				        	else if (enemyShip.direction == 'R') {
+					        	enemyShip.x_position -= enemyShip.velocityX;
+				        	}
+				    	}
+					}
+					repaint();
 				}
-				enemyShip.updateDirection(newDir);
-				enemyShip.updateVelocity(newDir);
-				enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
-				// Timer timer = new Timer(500, event -> {
-				// 	enemyShip.updateDirection(newDir);
-                //     });
-				// timer.setRepeats(true);
-				// Timer timer2 = new Timer(500, event -> {
-                //     enemyShip.updateVelocity(newDir);
-                //     });
-				// timer2.setRepeats(true);
-				// Timer timer3 = new Timer(500, event -> {
-                //     enemyShip.move2(enemyShip.velocityX, enemyShip.velocityY);
-                //     });
-				// timer3.setRepeats(true);
-				// enemyShip.updateVelocity();
-				// enemyShip.move();
-				repaint();
 			}
-		}
 		repaint();
 	}
 
