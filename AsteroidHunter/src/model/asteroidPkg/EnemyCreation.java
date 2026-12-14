@@ -15,7 +15,7 @@ public class EnemyCreation {
             put("Power", 0.75);
             put("Defense", 0.50);
             put("level",1.0);
-            put("Experience", 100.0);
+            put("Experience", 70.0);
         }}
         );
         listOfEnemies.add(enemylevel1);
@@ -35,6 +35,54 @@ public class EnemyCreation {
         }}
         );
         listOfEnemies.add(enemylevel2);
+
+        EnemyCombatant enemylevel3 = new EnemyCombatant("Zha'Korr", new ArrayList<Attacks>()
+        {{
+            add(listOfAttacks.get(6));
+            add(listOfAttacks.get(13));
+            add(listOfAttacks.get(14));
+            add(listOfAttacks.get(17));
+        }},new HashMap<String,Double>(){{
+            put("Health", 85.0);
+            put("Power", 0.95);
+            put("Defense", 0.70);
+            put("level",3.0);
+            put("Experience", 200.0);
+        }}
+        );
+        listOfEnemies.add(enemylevel3);
+
+        EnemyCombatant enemyLevel2 = new EnemyCombatant("Xel'Thar", new ArrayList<Attacks>()
+        {{
+            add(listOfAttacks.get(0));
+            add(listOfAttacks.get(3));
+            add(listOfAttacks.get(9));
+            add(listOfAttacks.get(13));
+        }},new HashMap<String,Double>(){{
+            put("Health", 75.0);
+            put("Power", 0.85);
+            put("Defense", 0.60);
+            put("level",2.0);
+            put("Experience", 150.0);
+        }}
+        );
+        listOfEnemies.add(enemyLevel2);
+        EnemyCombatant secondEnemyLevel2 = new EnemyCombatant("Xel'Thar", new ArrayList<Attacks>()
+        {{
+            add(listOfAttacks.get(0));
+            add(listOfAttacks.get(3));
+            add(listOfAttacks.get(9));
+            add(listOfAttacks.get(13));
+        }},new HashMap<String,Double>(){{
+            put("Health", 75.0);
+            put("Power", 0.85);
+            put("Defense", 0.60);
+            put("level",2.0);
+            put("Experience", 150.0);
+        }}
+        );
+        listOfEnemies.add(secondEnemyLevel2);
+
     }
     public ArrayList<EnemyCombatant> getListOfEnemies(){
         return listOfEnemies;
