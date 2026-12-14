@@ -16,13 +16,12 @@ import javax.swing.JProgressBar;
 
 public class Map extends JPanel implements ActionListener, KeyListener {
     private static final long serialVersionUID = 1L;
-	private int rowCount = 21;
-	private int columnCount = 19; 
+	// private int rowCount = 21;
+	// private int columnCount = 38; 
 	private int tileSize = 32;
-	private int boardWidth = columnCount * tileSize;
-	private int boardHeight = rowCount * tileSize;
 	private String[] activeMap;
     private Image AsteroidImage;
+	private Image BossImage;
 	private Image PlayerShipImageUp;
 	private Image PlayerShipImageDown;
 	private Image PlayerShipImageLeft;
@@ -46,26 +45,26 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	// I : Item
 	// E : Enemy Ship
 	private String[] tileMap = {
-	        "         A        A		 A        A",
+	        "         A        A         A        A",
 	        "A             A    A           I A   A",
-	        "    A              	A            A ",
-	        "       A    I      	            A  ",
-	        "           A       		   A       ",
-	        "    A              	A          E   ",
-	        "     E            A   		       A   ",
-	        "     A             	 A             ",
-	        "               A   	           A   ",
-	        "                   		  A        ",
+	        "    A                  A            A ",
+	        "       A    I                      A  ",
+	        "           A                  A       ",
+	        "    A                  A          E   ",
+	        "     E            A               A   ",
+	        "     A                  A             ",
+	        "               A                  A   ",
+	        "                             A        ",
 	        "   A             A                  A ",
 	        "   I      A                  A        ",
-	        "                   	 E             ",
-	        "     A          A  	 A          A  ",
+	        "                        E             ",
+	        "     A          A       A          A  ",
 	        "A                  A            A     ",
-	        "       A           	   A        A  ",
-			" A E                A        I         ",
-			"                   	      A     A  ",
-	        "     A             	 A        E    ",
-	        "      A       A    P	  A       A    ",
+	        "       A                  A        A  ",
+			" A E                A        I        ",
+			"                             A     A  ",
+	        "     A                  A        E    ",
+	        "      A       A    P     A       A    ",
 	        "   A             A    A             A "
 	    };
 		private String[] bossMap = {
@@ -91,12 +90,17 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			"   A       A      P    A       A      ",
 			" A                  A             A  A"
 		};		
+	int rowCount = tileMap.length;
+	int columnCount = tileMap[0].length();
+	private int boardWidth = columnCount * tileSize;
+	private int boardHeight = rowCount * tileSize;
 	HashSet<Block> asteroids;
 	HashSet<Block> items;
 	HashSet<EnemyShip> enemyShips;
 	PlayerShip playerShip;
 	EnemyShip enemyShip;
 	Player pilot;
+	BossShip boss;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
@@ -117,6 +121,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			shipHealthBar.setValue(100);
 			shipHealthBar.setStringPainted(true);
 			add(shipHealthBar);
+			BossImage = new ImageIcon(getClass().getResource("/model/resources/boss_var1.png")).getImage();
 			HealthItemImage = new ImageIcon(getClass().getResource("/model/resources/HealthItemImage.png")).getImage();
 			AsteroidImage = new ImageIcon(getClass().getResource("/model/resources/Asteroid.png")).getImage();
 			PlayerShipImageUp = new ImageIcon(getClass().getResource("/model/resources/spaceship-up.png")).getImage();
@@ -129,7 +134,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			EnemyShipImageLeft = new ImageIcon(getClass().getResource("/model/resources/enemyShip-left.png")).getImage();
 			
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
-			activeMap = tileMap2;
+			activeMap = tileMap;
 			loadMap(activeMap);
 
 			gameLoop = new Timer(60, this);
@@ -149,6 +154,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
+		pilot = new Player();
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
 		ArrayList<EnemyCombatant> createdEnemies = new EnemyCreation().getListOfEnemies();
@@ -181,6 +187,9 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
 					enemyShips.add(enemyShip);
 				}
+				// if (tileType == 'B') {
+				// 	EnemyCombatant boss = 
+				// }
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
 				}
