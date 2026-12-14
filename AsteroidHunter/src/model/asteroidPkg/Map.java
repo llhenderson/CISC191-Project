@@ -21,7 +21,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	private int tileSize = 32;
 	private int boardWidth = columnCount * tileSize;
 	private int boardHeight = rowCount * tileSize;
-
+	private String[] activeMap;
     private Image AsteroidImage;
 	private Image PlayerShipImageUp;
 	private Image PlayerShipImageDown;
@@ -129,7 +129,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			EnemyShipImageLeft = new ImageIcon(getClass().getResource("/model/resources/enemyShip-left.png")).getImage();
 			
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
-			loadMap(tileMap);
+			activeMap = tileMap2;
+			loadMap(activeMap);
 
 			gameLoop = new Timer(60, this);
 			gameLoop.start();
