@@ -78,9 +78,18 @@ public abstract class Characters {
 
     public void useItem(Block item){
         if(items.containsKey(item) && items.get(item) > 0){
-            getStats().put("Health",getStats().get("Health") + 30);
+            getStats().put("Health",getStats().get("Health") + 10);
             items.put(item,items.get(item) -1);
         }
+    }
+       public boolean useItem(HashMap<String,Integer> map, String key){
+        if(map.containsKey(key) && map.get(key) > 0){
+            
+            getStats().put("Health",getStats().get("Health") + 10);
+            map.put(key,map.get(key) -1);
+            return true;
+        }
+        return false;
     }
 
     /** GETTERS*/
