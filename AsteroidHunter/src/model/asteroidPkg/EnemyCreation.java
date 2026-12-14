@@ -30,7 +30,7 @@ public class EnemyCreation {
             put("Health", 75.0);
             put("Power", 0.85);
             put("Defense", 0.60);
-            put("level",1.0);
+            put("level",2.0);
             put("Experience",100.0);
         }}
         );
@@ -52,21 +52,6 @@ public class EnemyCreation {
         );
         listOfEnemies.add(enemylevel3);
 
-        EnemyCombatant enemyLevel2 = new EnemyCombatant("Xel'Thar", new ArrayList<Attacks>()
-        {{
-            add(listOfAttacks.get(0));
-            add(listOfAttacks.get(3));
-            add(listOfAttacks.get(9));
-            add(listOfAttacks.get(13));
-        }},new HashMap<String,Double>(){{
-            put("Health", 75.0);
-            put("Power", 0.85);
-            put("Defense", 0.60);
-            put("level",2.0);
-            put("Experience", 150.0);
-        }}
-        );
-        listOfEnemies.add(enemyLevel2);
         EnemyCombatant secondEnemyLevel2 = new EnemyCombatant("Xel'Thar", new ArrayList<Attacks>()
         {{
             add(listOfAttacks.get(0));
@@ -82,6 +67,21 @@ public class EnemyCreation {
         }}
         );
         listOfEnemies.add(secondEnemyLevel2);
+        EnemyCombatant thirdEnemyLevel2 = new EnemyCombatant("Xel'Thar", new ArrayList<Attacks>()
+        {{
+            add(listOfAttacks.get(0));
+            add(listOfAttacks.get(3));
+            add(listOfAttacks.get(9));
+            add(listOfAttacks.get(13));
+        }},new HashMap<String,Double>(){{
+            put("Health", 75.0);
+            put("Power", 0.85);
+            put("Defense", 0.60);
+            put("level",2.0);
+            put("Experience", 150.0);
+        }}
+        );
+        listOfEnemies.add(thirdEnemyLevel2);
 
     }
     public ArrayList<EnemyCombatant> getListOfEnemies(){
