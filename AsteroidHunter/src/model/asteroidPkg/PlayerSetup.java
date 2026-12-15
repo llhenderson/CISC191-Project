@@ -30,9 +30,9 @@ public class PlayerSetup extends JPanel{
         ImagePanel backgroundPanel = new ImagePanel("../resources/Space.png");
         backgroundPanel.setLayout(new BorderLayout());
         JLabel title = new JLabel("Asteroid Hunters");
-        title.setForeground(Color.WHITE);
+        title.setForeground(new Color(90, 225, 255));
         title.setFont(new Font("Arial", Font.BOLD, 64));
-title.setHorizontalAlignment(JLabel.CENTER);
+        title.setHorizontalAlignment(JLabel.CENTER);
         JPanel centerPanel = new JPanel(new GridLayout(0,1,0,8));
         centerPanel.setOpaque(false);
         
@@ -40,8 +40,15 @@ title.setHorizontalAlignment(JLabel.CENTER);
         namePanel.setOpaque(false);
         centerPanel.add(namePanel);
         JLabel nameLabel = new JLabel("Enter your name:");
+        nameLabel.setHorizontalAlignment(JLabel.CENTER);
+        nameLabel.setForeground(new Color(240, 248, 255));
+        nameLabel.setFont(new Font("Arial", Font.BOLD, 50));
         JTextField nameField = new JTextField(15);
-
+        nameField.setHorizontalAlignment(JTextField.CENTER);
+        nameField.setFont(new Font("Arial", Font.BOLD, 24));
+        nameField.setBackground(new Color(18, 34, 56));
+        //nameField.setForeground(new Color(240, 248, 255));
+        //nameField.setCaretColor(new Color(90, 225, 255));
         JPanel characterSelection = new JPanel();
         java.net.URL imageUrl = getClass().getResource("/model/resources/character-select-male.png");
         if(imageUrl == null) {
