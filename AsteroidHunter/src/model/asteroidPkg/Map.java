@@ -246,7 +246,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 			{
-				if(enemyShip.getEnemies().getStats().get("Health") >= 0) 
+				if(enemyShip.getEnemies().getStats().get("Health") >0) 
 				{
 					// if (enemyShip.playerEncounter(playerShip))
 					// {

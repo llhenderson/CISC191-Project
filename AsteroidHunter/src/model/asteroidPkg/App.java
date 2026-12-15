@@ -9,6 +9,7 @@ public class App{
 	private static JPanel cards;
 	private EnemyCombatant enemy;
 	
+	private PlayerSetup playerSetup;
 	private Battle battle;
 	private Player player;
 	private BackgroundFrame backgroundFrame;

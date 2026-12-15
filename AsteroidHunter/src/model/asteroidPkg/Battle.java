@@ -268,7 +268,7 @@ public class Battle extends JPanel{
             messageLabel.setText("Tactical Withdrawal initiated");
             cancelBattle();
             Timer retreatTimer = trackTimer(new Timer(2000, event -> {
-                
+                player.getStats().put("Health",player.getStats().get("Max Health"));
                 parent.showCard("Space");
                 }));
             retreatTimer.setRepeats(false);
@@ -372,7 +372,7 @@ public class Battle extends JPanel{
                     enemyHP.setValue(enemy.getStats().get("Health").intValue());
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
-                        //player.getStats().put("Health",100.0);
+                        player.getStats().put("Health",player.getStats().get("Max Health"));
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);

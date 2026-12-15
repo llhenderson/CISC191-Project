@@ -43,7 +43,7 @@ public abstract class Characters {
         };
         this.level = 1;
         this.items = new HashMap<>();
-        Attacks attack = new Attacks("Light Saber Slash",stats.get("Power"),.5);
+        Attacks attack = new Attacks("Light Saber Slash",15,.2);
         this.moveSet = new ArrayList<>();
         this.moveSet.add(attack);
         this.skills = new ArrayList<>();             
@@ -139,7 +139,7 @@ public abstract class Characters {
     //For computer controlled enemies, the decision of which attack to use will be handled by a min-max
     //algorithm then the attack will be executed by this method.
     public void takeDamage(double damage) {
-        stats.put("Health",stats.get("Health")- damage);
+        stats.put("Health",Math.max(0,stats.get("Health")- damage));
     }
     
     public double calculateDamage(Attacks attack, double defense,double attackPower,double critProbability){
@@ -174,6 +174,6 @@ public abstract class Characters {
         return attack;
     }
     public boolean wonBattle(Characters target, Characters opponent) {
-        return opponent.getStats().get("Health") <= 1;
+        return opponent.getStats().get("Health") <=0;
     }
 }
