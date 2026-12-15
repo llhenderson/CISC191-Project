@@ -43,15 +43,16 @@ public class Battle extends JPanel{
     public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
         if(player.getStats().get("Health") <= 0){
             messageLabel.setText(enemy.getName() + " has defeated " + player.getName());
+        
         }else{
         messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
 
         boolean levelUp =player.gainExperience(enemy.getExperience());
         
         Timer wait = trackTimer(new Timer(1000, event -> {
-                        String endOfBattleText = player.getName() + " Has gained " + enemy.getExperience();
+                        String endOfBattleText = "<html>" + player.getName() + " Has gained " + enemy.getExperience();
                         if(levelUp){
-                            endOfBattleText += "Player has leveled up to " + player.getLevel() + "!";
+                            endOfBattleText += "<br>Player has leveled up to " + player.getLevel() + "!" + "</html>";
                         }
                         messageLabel.setText(endOfBattleText);
                         
@@ -145,7 +146,7 @@ public class Battle extends JPanel{
         playerName.setFont(new Font("Arial",Font.BOLD,24));
         playerName.setForeground(Color.WHITE);
         int maxHealth = player.getStats().get("Health").intValue();
-        JProgressBar playerHP = new JProgressBar(0,maxHealth);
+        JProgressBar playerHP = new JProgressBar(0,100);
         playerHP.setValue(maxHealth);
         playerHP.setStringPainted(true);
         JPanel playerHPPanel = new JPanel(new BorderLayout());
@@ -153,11 +154,12 @@ public class Battle extends JPanel{
         playerHPPanel.add(playerName,BorderLayout.NORTH);
         playerHPPanel.add(playerHP,BorderLayout.CENTER);
         //Enemy Health Panel
-        JLabel enemyName = new JLabel(enemy.getName());
+        JLabel enemyName = new JLabel(enemy.getName() + " Level:" + enemy.getStats().get("level"));
         enemyName.setFont(new Font("Arial",Font.BOLD,24));
         enemyName.setForeground(Color.WHITE);
-        JProgressBar enemyHP = new JProgressBar(0,100);
-        enemyHP.setValue(100);
+        JProgressBar enemyHP = new JProgressBar(0,enemy.getStats().get("Health").intValue());
+        int enemyHealth = enemy.getStats().get("Health").intValue();
+        enemyHP.setValue(enemyHealth);
         enemyHP.setStringPainted(true);
         JPanel enemyHPPanel = new JPanel(new BorderLayout());
         enemyHPPanel.setOpaque(false);
@@ -367,14 +369,48 @@ public class Battle extends JPanel{
 
                     
                     //change background panel to asteroid belt.
+                    enemyHP.setValue(enemy.getStats().get("Health").intValue());
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
+                        player.getStats().put("Health",100.0);
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);
                     startTrackedTimer(timerSpace);
 
-                } else if(player.getStats().get("Health") <= 0){
+                // } else if(player.getStats().get("Health") <= 0){
+                //      //Cleanup
+                //     playerPower = 0;
+                //     playerDefense = 0;
+                //     playerCritProbability = 0;
+                //     enemyPower = 0;
+                //     enemyDefense = 0;
+                //     enemyCritProbability = 0;
+                //     active = true;
+
+                //     endOfBattle(messageLabel,player,enemy);
+
+                //     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
+                //         parent.showCard("Space");
+                //     }));
+                //     timerSpace.setRepeats(false);
+                //     startTrackedTimer(timerSpace);
+                }
+                
+                
+                else{
+                    
+                    // enemy attack
+                    
+                    messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
+                    startTrackedTimer(timer2);
+                    
+                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
+                    Timer timer3 = trackTimer(new Timer(4000, event -> {
+                        messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
+
+                        if(player.getStats().get("Health") <= 0){
+                        System.out.println("ded");
                      //Cleanup
                     playerPower = 0;
                     playerDefense = 0;
@@ -392,23 +428,10 @@ public class Battle extends JPanel{
                     timerSpace.setRepeats(false);
                     startTrackedTimer(timerSpace);
                 }
-                
-                
-                else{
-                    
-                    // enemy attack
-                    
-                    messageLabel.setText(player.getName() + " attacked with " + playerAttack.getName());
-                    startTrackedTimer(timer2);
-                    
-                    Attacks enemyAttack =enemy.attack(player,enemy.choose_move(player,enemy),playerDefense,enemyPower,0.0);
-                    Timer timer3 = trackTimer(new Timer(4000, event -> {
-                        messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
                         }));
                     timer3.setRepeats(false);
                     startTrackedTimer(timer3);
                     startTrackedTimer(timer);
-                    
                     
                 }
             });
