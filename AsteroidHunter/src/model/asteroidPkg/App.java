@@ -44,7 +44,7 @@ public class App{
 
 			cardLayout.show(cards, "Space");
 		int rowCount = 21;
-		int columnCount = 19; 
+		int columnCount = 38; 
 		int tileSize = 32;
 		int boardWidth = columnCount * tileSize;
 		int boardHeight = rowCount * tileSize; 
