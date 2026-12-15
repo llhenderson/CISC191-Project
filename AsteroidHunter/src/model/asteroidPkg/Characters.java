@@ -32,7 +32,8 @@ public abstract class Characters {
     //Primarily for Player class.
     public Characters(){        
         this.stats = new HashMap<String, Double>() {
-            {
+            {   
+                put("Max Health", 100.0);
                 put("Health", 100.0);
                 put("Power", .75);
                 put("Defense", .75);
@@ -63,16 +64,19 @@ public abstract class Characters {
     }
     public void levelUp() {
         stats.put("level",stats.get("level") + 1);
-        stats.put("Health",stats.get("Health") + 10);
+        stats.put("Max Health",stats.get("Max Health") + 10);
         stats.put("Power",stats.get("Power") + .1);
         stats.put("Defense",stats.get("Defense") + .1);
-        System.out.println("leveled up");
+        
     }
 
     public boolean gainExperience(double experience) {
         stats.put("Experience",stats.get("Experience") + experience);
+        int numLevels = stats.get("Experience").intValue() / 100;
         if(stats.get("Experience") >= 100) {
+            for(int i =0; i < numLevels; i++){
             levelUp();
+            }
             stats.put("Experience",stats.get("Experience") - 100);
             return true;
         }
@@ -88,7 +92,11 @@ public abstract class Characters {
        public boolean useItem(HashMap<String,Integer> map, String key){
         if(map.containsKey(key) && map.get(key) > 0){
             
-            getStats().put("Health",getStats().get("Health") + 10);
+            if(getStats().get("Max Health") - getStats().get("Health") > 40){
+                getStats().put("Health",getStats().get("Health") + 40);
+            }else{
+                getStats().put("Health",getStats().get("Max Health"));
+            }
             map.put(key,map.get(key) -1);
             return true;
         }
