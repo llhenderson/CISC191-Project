@@ -154,7 +154,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
-		pilot = new Player();
+		
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
 		ArrayList<EnemyCombatant> createdEnemies = new EnemyCreation().getListOfEnemies();
@@ -228,7 +228,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 			{
-				if(enemyShip.getEnemies().getStats().get("Health") >=0) 
+				if(enemyShip.getEnemies().getStats().get("Health") >0) 
 				{
 					// if (enemyShip.playerEncounter(playerShip))
 					// {

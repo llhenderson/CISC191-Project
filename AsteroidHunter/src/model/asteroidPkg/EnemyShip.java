@@ -89,7 +89,7 @@ public class EnemyShip extends AsteroidHunterShip
 		// if (targetShip.isDefeated() == true)
 		// {
 		// 	//this.visible = false;
-		// 	reset();
+		// 	reset();plain 
 		// 	return 'D';
 		// }
 		// if (isDefeated())
