@@ -69,24 +69,24 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	    };
 		private String[] bossMap = {
 			"   A            A     A            A  ",
-			"             A     			 A     ",
+			"             A                  A     ",
 			"  A               B                  A",
 			"    A                            A    ",
-			"           A       		   A       ",
-			"    A   A         A 	             A ",
-			"                   		A       A  ",
+			"           A                  A       ",
+			"    A   A                           A ",
+			"                           A       A  ",
 			"  A                  A                ",
-			"         I A       		   A       ",
+			"         I A                  A       ",
 			"  A      A           A               A",
-			"    A              	A           A  ",
-			"            A      	     A         ",
+			"    A                  A           A  ",
+			"            A               A         ",
 			" A          A       A                 ",
-			"     A             	           A   ",
-			"      A            	I A            ",
+			"     A                            A   ",
+			"      A                I A            ",
 			"   A             A                  A ",
-			"                    		 A      A  ",
-			"      A      A      	  A            ",
-			"             A      			  A    ",
+			"                            A      A  ",
+			"      A      A           A            ",
+			"             A                   A    ",
 			"   A       A      P    A       A      ",
 			" A                  A             A  A"
 		};		
@@ -100,11 +100,11 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	PlayerShip playerShip;
 	EnemyShip enemyShip;
 	Player pilot;
-	BossShip boss;
+	BossShip bossShip;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
-	
+
 	Timer gameLoop;
 	Map(App parent,Player player) {
 			this.parent = parent;
@@ -186,9 +186,11 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 					EnemyCombatant combatant = createdEnemies.get(nextEnemy++);
 					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
 					enemyShips.add(enemyShip);
+					//convertedMap[x][y] = 1;
 				}
 				// if (tileType == 'B') {
-				// 	EnemyCombatant boss = 
+				// 	Boss boss = new Boss("Xor'tash", moveset, stats);
+				// 	bossShip = new BossShip(boss, true, BossImage, x, y, tileSize * 3, tileSize * 3, parent); 
 				// }
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
@@ -210,6 +212,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	}
 	public void draw(java.awt.Graphics g) {
 		g.drawImage(playerShip.image, playerShip.x_position, playerShip.y_position, playerShip.width, playerShip.height, null);
+		//g.drawImage(bossShip.image, bossShip.x_position, bossShip.y_position, bossShip.width, bossShip.height, null);
 		for(Block asteroid : asteroids) {
 			g.drawImage(asteroid.image, asteroid.x_position, asteroid.y_position, asteroid.width, asteroid.height, null);
 		}
@@ -218,7 +221,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		}
 		for(EnemyShip enemyShip : enemyShips) {
 			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
+			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") >= 0.0) {
 				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
 			}
 		}
@@ -228,7 +231,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 			{
-				if(enemyShip.getEnemies().getStats().get("Health") >0) 
+				if(enemyShip.getEnemies().getStats().get("Health") >= 0) 
 				{
 					// if (enemyShip.playerEncounter(playerShip))
 					// {
