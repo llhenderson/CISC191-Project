@@ -48,7 +48,7 @@ title.setHorizontalAlignment(JLabel.CENTER);
             throw new IllegalStateException("Character file not found");
         }
         java.net.URL imageUrlFemale = getClass().getResource("model/resources/character-select-female.png");
-        if(imageUrl == null) {
+        if(imageUrlFemale == null) {
             throw new IllegalStateException("Character file not found");
         }
         ImageIcon maleImage = new ImageIcon(imageUrl);
@@ -58,12 +58,17 @@ title.setHorizontalAlignment(JLabel.CENTER);
 
         Image scaledFemale = femaleImage.getImage().getScaledInstance(180,270,Image.SCALE_SMOOTH);
         JButton male = new JButton(new ImageIcon(scaledMale));
-
+        male.addActionListener(event ->{
+            parent.setSelectedBattleImage("../resources/Battle.png");
+        });
         male.setOpaque(false);
         male.setContentAreaFilled(false);
         male.setBorderPainted(false);
 
         JButton female = new JButton(new ImageIcon(scaledFemale));
+        female.addActionListener(event ->{
+            parent.setSelectedBattleImage("../resources/Battle_Image2.png");
+        });
         female.setOpaque(false);
         female.setContentAreaFilled(false);
         female.setBorderPainted(false);
@@ -79,6 +84,10 @@ submit.setBackground(new Color(35, 90, 160));
 submit.setOpaque(true);
 submit.setFocusPainted(false);
 submit.setPreferredSize(new Dimension(180, 50));
+        submit.addActionListener(e-> {
+            parent.playerCreation(nameField.getText());
+            parent.showCard("Space");
+        });
         namePanel.add(nameLabel);
         namePanel.add(nameField);
         backgroundPanel.add(title,BorderLayout.NORTH);
