@@ -36,13 +36,14 @@ public class App{
 
 		battle = new Battle(player,enemy,this);
         backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
-
+		playerSetup = new PlayerSetup(this);
             cards.add(battle, "Battle");
 			cards.add(backgroundFrame, "Space");
+			cards.add(playerSetup,"Setup");
             //cards.add(backgroundFrame, "Space");
 			frame.add(cards);
 
-			cardLayout.show(cards, "Space");
+			cardLayout.show(cards, "Setup");
 		int rowCount = 23;
 		int columnCount = 40; 
 		int tileSize = 32;
