@@ -233,7 +233,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
 		for(EnemyShip enemyShip : enemyShips) {
-			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") >= 0.0) {
+			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
 				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
 			}
 		}

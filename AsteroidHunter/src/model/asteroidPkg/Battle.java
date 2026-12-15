@@ -146,7 +146,7 @@ public class Battle extends JPanel{
         playerName.setFont(new Font("Arial",Font.BOLD,24));
         playerName.setForeground(Color.WHITE);
         int maxHealth = player.getStats().get("Health").intValue();
-        JProgressBar playerHP = new JProgressBar(0,100);
+        JProgressBar playerHP = new JProgressBar(0,player.getStats().get("Max Health").intValue());
         playerHP.setValue(maxHealth);
         playerHP.setStringPainted(true);
         JPanel playerHPPanel = new JPanel(new BorderLayout());
@@ -410,7 +410,7 @@ public class Battle extends JPanel{
                         messageLabel.setText(enemy.getName() + " attacked with " + enemyAttack.getName());
 
                         if(player.getStats().get("Health") <= 0){
-                        System.out.println("ded");
+                        
                      //Cleanup
                     playerPower = 0;
                     playerDefense = 0;
@@ -423,7 +423,7 @@ public class Battle extends JPanel{
                     endOfBattle(messageLabel,player,enemy);
 
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
-                        player.getStats().get("Health").intValue();
+                        player.getStats().put("Health",player.getStats().get("Max Health"));
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);
