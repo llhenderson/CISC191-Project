@@ -127,26 +127,18 @@ public class Astar
 
         if (p1.first - p2.first == 1 && p1.second - p2.second == 0)
         {
-            System.out.println("P1: " + p1.first + " " + p1.second);
-            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'U';
         }
         else if (p1.first - p2.first == -1 && p1.second - p2.second == 0)
         {
-            System.out.println("P1: " + p1.first + " " + p1.second);
-            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'D';
         }
         else if (p1.first - p2.first == 0 && p1.second - p2.second == 1)
         {
-            System.out.println("P1: " + p1.first + " " + p1.second);
-            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'L';
         }
         else if (p1.first - p2.first == 0 && p1.second - p2.second == -1)
         {
-            System.out.println("P1: " + p1.first + " " + p1.second);
-            System.out.println("P2: " + p2.first + " " + p2.second);
             return 'R';
         }
         return 'X';

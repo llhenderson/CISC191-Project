@@ -9,7 +9,6 @@ public class Player extends Characters {
     public Player() {
         super();
         healthItems.put("Health Item",1);
-        
     }
    
     Player(Player other){
@@ -19,12 +18,13 @@ public class Player extends Characters {
     public HashMap<String,Integer> getHealthItems(){
         return healthItems;
     }
+    
     public void pickupItem(Block gameItem){
-        if(getHealthItems().containsKey("Health Item")){
-            getHealthItems().put("Health Item", getHealthItems().get("Health Item") + 1);
-        } else {
-            getHealthItems().put("Health Item", 1);
-        }
+        // if(getHealthItems().containsKey("Health Item")){
+        //     getHealthItems().put("Health Item", getHealthItems().get("Health Item") + 1);
+        // } else {
+        //     getHealthItems().put("Health Item", 1);
+        // }
         if(getItems().containsKey(gameItem)){
             getItems().put(gameItem, getItems().get(gameItem) + 1);
         } else {
