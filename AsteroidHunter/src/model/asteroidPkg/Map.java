@@ -22,6 +22,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	private String[] activeMap;
     private Image AsteroidImage;
 	private Image BossImage;
+	private Image BarrierImage;
 	private Image PlayerShipImageUp;
 	private Image PlayerShipImageDown;
 	private Image PlayerShipImageLeft;
@@ -45,50 +46,54 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	// I : Item
 	// E : Enemy Ship
 	private String[] tileMap = {
-	        "         A        A         A        A",
-	        "A             A    A           I A   A",
-	        "    A                  A            A ",
-	        "       A    I                      A  ",
-	        "           A                  A       ",
-	        "    A                  A          E   ",
-	        "     E            A               A   ",
-	        "     A                  A             ",
-	        "               A                  A   ",
-	        "                             A        ",
-	        "   A             A                  A ",
-	        "   I      A                  A        ",
-	        "                        E             ",
-	        "     A          A       A          A  ",
-	        "A                  A            A     ",
-	        "       A                  A        A  ",
-			" A E                A        I        ",
-			"                             A     A  ",
-	        "     A                  A        E    ",
-	        "      A       A    P     A       A    ",
-	        "   A             A    A             A "
+			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+	        "X         A        A         A        AX",
+	        "XA             A    A           I A   AX",
+	        "X    A                  A            A X",
+	        "X       A    I                      A  X",
+	        "X           A                  A       X",
+	        "X    A                  A          E   X",
+	        "X     E            A               A   X",
+	        "X     A                  A             X",
+	        "X               A                  A   X",
+	        "X                             A        X",
+	        "X   A                A               A X",
+	        "X   I      A                  A        X",
+	        "X                        E             X",
+	        "X     A          A       A          A  X",
+	        "XA                  A            A     X",
+	        "X       A                  A        A  X",
+			"X A E                A        I        X",
+			"X                             A     A  X",
+	        "X     A                  A        E    X",
+	        "X      A       A    P     A       A    X",
+	        "X   A             A    A             A X",
+			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 	    };
 		private String[] bossMap = {
-			"   A            A     A            A  ",
-			"             A                  A     ",
-			"  A               B                  A",
-			"    A                            A    ",
-			"           A                  A       ",
-			"    A   A                           A ",
-			"                           A       A  ",
-			"  A                  A                ",
-			"         I A                  A       ",
-			"  A      A           A               A",
-			"    A                  A           A  ",
-			"            A               A         ",
-			" A          A       A                 ",
-			"     A                            A   ",
-			"      A                I A            ",
-			"   A             A                  A ",
-			"                            A      A  ",
-			"      A      A           A            ",
-			"             A                   A    ",
-			"   A       A      P    A       A      ",
-			" A                  A             A  A"
+			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+			"X   A            A     A            A  X",
+			"X             A                  A     X",
+			"X  A               B                  AX",
+			"X    A                            A    X",
+			"X           A                  A       X",
+			"X    A   A                           A X",
+			"X                           A       A  X",
+			"X  A                  A                X",
+			"X         I A                  A       X",
+			"X  A      A           A               AX",
+			"X    A                  A           A  X",
+			"X            A               A         X",
+			"X A          A       A                 X",
+			"X     A                            A   X",
+			"X      A                I A            X",
+			"X   A             A                  A X",
+			"X                            A      A  X",
+			"X      A      A           A            X",
+			"X             A                   A    X",
+			"X   A       A      P    A       A      X",
+			"X A                  A             A  AX",
+			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 		};		
 	int rowCount = tileMap.length;
 	int columnCount = tileMap[0].length();
@@ -96,6 +101,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	private int boardHeight = rowCount * tileSize;
 	HashSet<Block> asteroids;
 	HashSet<Block> items;
+	HashSet<Block> barriers;
 	HashSet<EnemyShip> enemyShips;
 	PlayerShip playerShip;
 	EnemyShip enemyShip;
@@ -132,7 +138,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			EnemyShipImageDown = new ImageIcon(getClass().getResource("/model/resources/enemyShip-down.png")).getImage();
 			EnemyShipImageRight = new ImageIcon(getClass().getResource("/model/resources/enemyShip-right.png")).getImage();
 			EnemyShipImageLeft = new ImageIcon(getClass().getResource("/model/resources/enemyShip-left.png")).getImage();
-			
+			BarrierImage = new ImageIcon(getClass().getResource("/model/resources/barrier.webp")).getImage();
+
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
 			activeMap = tileMap;
 			loadMap(activeMap);
@@ -154,6 +161,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
+		barriers = new HashSet<Block>();
 		pilot = new Player();
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
@@ -195,6 +203,11 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
 				}
+				if(tileType == 'X') {
+					Block barrier = new Block(BarrierImage, x, y, tileSize, tileSize);
+					barriers.add(barrier);
+					convertedMap[x][y] = 1;
+				}
 			}
 		}
 		//Inserts EnemyCombatants into map 1
@@ -220,10 +233,12 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
 		for(EnemyShip enemyShip : enemyShips) {
-			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
 			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") >= 0.0) {
 				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
 			}
+		}
+		for(Block barrier : barriers) {
+			g.drawImage(barrier.image, barrier.x_position, barrier.y_position, barrier.width, barrier.height, null);
 		}
 	}
     @Override 
@@ -282,16 +297,16 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	@Override
 	public void keyPressed(KeyEvent e) {
 		if(e.getKeyCode() == KeyEvent.VK_UP) {
-			playerShip.updateDirection('U', enemyShips, asteroids, items);
+			playerShip.updateDirection('U', enemyShips, asteroids, items, barriers);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_DOWN) {
-			playerShip.updateDirection('D', enemyShips, asteroids, items);
+			playerShip.updateDirection('D', enemyShips, asteroids, items, barriers);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_LEFT) {
-			playerShip.updateDirection('L', enemyShips, asteroids, items);
+			playerShip.updateDirection('L', enemyShips, asteroids, items, barriers);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}else if(e.getKeyCode() == KeyEvent.VK_RIGHT) {
-			playerShip.updateDirection('R', enemyShips, asteroids, items);
+			playerShip.updateDirection('R', enemyShips, asteroids, items, barriers);
 			this.shipHealthBar.setValue(playerShip.getHealth());
 		}
 		if(playerShip.direction =='U') {

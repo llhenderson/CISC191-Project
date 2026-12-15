@@ -66,7 +66,7 @@ public class PlayerShip extends AsteroidHunterShip
 		}
 	}
 
-	public void updateDirection(char direction, HashSet<EnemyShip> enemies, HashSet<Block> asteroids, HashSet<Block> healthItems)
+	public void updateDirection(char direction, HashSet<EnemyShip> enemies, HashSet<Block> asteroids, HashSet<Block> healthItems, HashSet<Block> barriers)
 	{
 		this.direction = direction;
 		updateVelocity();
@@ -101,12 +101,31 @@ public class PlayerShip extends AsteroidHunterShip
 				break;
 			}
 		}
+		for (Block barrier : barriers)
+		{
+			if (collision(this, barrier))
+			{
+				if (this.direction == 'U') {
+					this.y_position -= this.velocityY - tileSize;
+				}
+				else if (this.direction == 'D') {
+					this.y_position -= this.velocityY + tileSize;
+				}
+				else if (this.direction == 'L') {
+					this.x_position -= this.velocityX - tileSize;
+				}
+				else if (this.direction == 'R') {
+					this.x_position -= this.velocityX + tileSize;
+				}
+
+				break;
+			}
+		}
 		Block itemCollected = null;
 		for (Block healthItem : healthItems) 
 		{
 			if (collision(this, healthItem))
 			{
-				
 				itemCollected = healthItem;
 				this.pickupItem(itemCollected);
 			}
@@ -148,7 +167,6 @@ public class PlayerShip extends AsteroidHunterShip
 
 	public void pickupItem(Block gameItem)
 	{
-		
 		player.pickupItem(gameItem);
 	}
 

@@ -372,7 +372,7 @@ public class Battle extends JPanel{
                     enemyHP.setValue(enemy.getStats().get("Health").intValue());
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
-                        player.getStats().put("Health",100.0);
+                        //player.getStats().put("Health",100.0);
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);
@@ -423,6 +423,7 @@ public class Battle extends JPanel{
                     endOfBattle(messageLabel,player,enemy);
 
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
+                        player.getStats().get("Health").intValue();
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);

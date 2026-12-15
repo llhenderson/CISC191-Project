@@ -2,8 +2,8 @@ import java.awt.*;
 import javax.swing.*;
 
 public class BackgroundFrame extends JPanel {
-    private int rowCount = 21;
-	private int columnCount = 19; 
+    private int rowCount = 23;
+	private int columnCount = 40; 
 	private int tileSize = 32;
 	private int boardWidth = columnCount * tileSize;
 	private int boardHeight = rowCount * tileSize;
