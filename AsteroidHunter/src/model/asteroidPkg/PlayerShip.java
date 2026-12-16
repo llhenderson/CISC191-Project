@@ -127,7 +127,7 @@ public class PlayerShip extends AsteroidHunterShip
 			if (collision(this, healthItem))
 			{
 				itemCollected = healthItem;
-				this.pickupItem(itemCollected);
+				this.addItem(itemCollected);
 			}
 		}
 		healthItems.remove(itemCollected);
@@ -137,7 +137,6 @@ public class PlayerShip extends AsteroidHunterShip
 			{
 				this.velocityX = 0;
 				this.velocityY = 0;
-				// initiate battle
 			}
 		}	
 	}
@@ -165,9 +164,9 @@ public class PlayerShip extends AsteroidHunterShip
 		this.y_position = startY;
 	}
 
-	public void pickupItem(Block gameItem)
+	public void addItem(Block gameItem)
 	{
-		player.pickupItem(gameItem);
+		player.addItem(gameItem);
 	}
 
 }

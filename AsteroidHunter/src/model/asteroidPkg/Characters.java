@@ -93,7 +93,7 @@ public abstract class Characters {
         if(map.containsKey(key) && map.get(key) > 0){
             
             if(getStats().get("Max Health") - getStats().get("Health") > 40){
-                getStats().put("Health",getStats().get("Health") + 40);
+                getStats().put("Health",getStats().get("Health") + 55);
             }else{
                 getStats().put("Health",getStats().get("Max Health"));
             }

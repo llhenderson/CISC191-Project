@@ -1,4 +1,3 @@
-
 import java.awt.Dimension;
 import java.awt.Image;
 import java.awt.event.ActionEvent;
@@ -45,7 +44,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	// A : Asteroid
 	// I : Item
 	// E : Enemy Ship
-	private String[] tileMap = {
+	private String[] spaceMap = {
 			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
 	        "X         A        A         A        AX",
 	        "XA             A    A           I A   AX",
@@ -95,8 +94,8 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			"X A                  A             A  AX",
 			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
 		};		
-	int rowCount = tileMap.length;
-	int columnCount = tileMap[0].length();
+	int rowCount = spaceMap.length;
+	int columnCount = spaceMap[0].length();
 	private int boardWidth = columnCount * tileSize;
 	private int boardHeight = rowCount * tileSize;
 	HashSet<Block> asteroids;
@@ -109,7 +108,6 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	BossShip bossShip;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
-	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 
 	Timer gameLoop;
 	Map(App parent,Player player) {
@@ -141,12 +139,13 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 			BarrierImage = new ImageIcon(getClass().getResource("/model/resources/barrier.webp")).getImage();
 
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
-			activeMap = tileMap;
+			activeMap = spaceMap;
 			loadMap(activeMap);
 
 			gameLoop = new Timer(60, this);
 			gameLoop.start();
 	} 
+
 	void pauseGameLoop() {
 		gameLoop.stop();
 	}
@@ -158,6 +157,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	}
 
 	public void loadMap(String[] tileMap) {
+
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
@@ -188,18 +188,6 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 					playerShip = new PlayerShip(pilot, PlayerShipImageUp, x, y, tileSize, tileSize);
 					convertedMap[x][y] = 0;
 				}
-				// Use Math.random to give E random set of coordinates
-				// Make sure random coords is next to asteroid image
-				if(tileType == 'E') {
-					EnemyCombatant combatant = createdEnemies.get(nextEnemy++);
-					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
-					enemyShips.add(enemyShip);
-					//convertedMap[x][y] = 1;
-				}
-				// if (tileType == 'B') {
-				// 	Boss boss = new Boss("Xor'tash", moveset, stats);
-				// 	bossShip = new BossShip(boss, true, BossImage, x, y, tileSize * 3, tileSize * 3, parent); 
-				// }
 				if(tileType == ' ') {
 					convertedMap[x][y] = 0;
 				}
@@ -207,6 +195,22 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 					Block barrier = new Block(BarrierImage, x, y, tileSize, tileSize);
 					barriers.add(barrier);
 					convertedMap[x][y] = 1;
+				}
+				// Use Math.random to give E random set of coordinates
+				// Make sure random coords is next to asteroid image
+				if (tileMap == spaceMap) {
+					if(tileType == 'E') {
+					EnemyCombatant combatant = createdEnemies.get(nextEnemy++);
+					enemyShip = new EnemyShip(combatant, false, EnemyShipImageDown,x, y, tileSize, tileSize, parent);
+					enemyShips.add(enemyShip);
+					convertedMap[x][y] = 1;
+				}
+				}
+				else if (tileMap == bossMap) {
+					if (tileType == 'B') {
+					EnemyCombatant boss = createdEnemies.get(createdEnemies.size() - 1);
+					bossShip = new BossShip(boss, true, BossImage, x, y, tileSize * 3, tileSize * 3, parent); 
+				}
 				}
 			}
 		}
@@ -225,67 +229,71 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	}
 	public void draw(java.awt.Graphics g) {
 		g.drawImage(playerShip.image, playerShip.x_position, playerShip.y_position, playerShip.width, playerShip.height, null);
-		//g.drawImage(bossShip.image, bossShip.x_position, bossShip.y_position, bossShip.width, bossShip.height, null);
 		for(Block asteroid : asteroids) {
 			g.drawImage(asteroid.image, asteroid.x_position, asteroid.y_position, asteroid.width, asteroid.height, null);
 		}
 		for(Block item : items) {
 			g.drawImage(item.image, item.x_position, item.y_position, item.width, item.height, null);
 		}
-		for(EnemyShip enemyShip : enemyShips) {
-			//g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
-				g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
-			}
-		}
 		for(Block barrier : barriers) {
 			g.drawImage(barrier.image, barrier.x_position, barrier.y_position, barrier.width, barrier.height, null);
+		}
+		if (activeMap == spaceMap)
+		{
+			for(EnemyShip enemyShip : enemyShips) {
+				if (enemyShip.visible && enemyShip.getEnemies().getStats().get("Health") > 0.0) {
+					g.drawImage(enemyShip.image, enemyShip.x_position, enemyShip.y_position, enemyShip.width, enemyShip.height, null);
+			}
+		}
+		}
+		else if (activeMap == bossMap)
+		{
+			g.drawImage(bossShip.image, bossShip.x_position, bossShip.y_position, bossShip.width, bossShip.height, null);
 		}
 	}
     @Override 
 	public void actionPerformed(ActionEvent e) {
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
+		{
+			if(enemyShip.getEnemies().getStats().get("Health") > 0) 
 			{
-				if(enemyShip.getEnemies().getStats().get("Health") >= 0) 
-				{
-					// if (enemyShip.playerEncounter(playerShip))
-					// {
-					// 	//initiate battle
-					// 	break;
-					// }
-					char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
-					if(newDir =='U') {
-						enemyShip.image = EnemyShipImageUp;
-					}else if(newDir =='D') {
-						enemyShip.image = EnemyShipImageDown;
-					}else if(newDir =='R') {
-						enemyShip.image = EnemyShipImageRight;
-					}else if(newDir =='L') {
-						enemyShip.image = EnemyShipImageLeft;
-					}
-					enemyShip.updateDirection(newDir);
-					for (Block asteroid : asteroids)
-					{
-						if (enemyShip.collision(enemyShip, asteroid))
-				   		{
-					    	if (enemyShip.direction == 'U') {
-					    		enemyShip.y_position -= enemyShip.velocityY;
-				        	}
-				        	else if (enemyShip.direction == 'D') {
-					        	enemyShip.y_position -= enemyShip.velocityY;
-				        	}
-				        	else if (enemyShip.direction == 'L') {
-					        	enemyShip.x_position -= enemyShip.velocityX;
-				        	}
-				        	else if (enemyShip.direction == 'R') {
-					        	enemyShip.x_position -= enemyShip.velocityX;
-				        	}
-				    	}
-					}
-					repaint();
+				char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
+				if(newDir =='U') {
+					enemyShip.image = EnemyShipImageUp;
+				}else if(newDir =='D') {
+					enemyShip.image = EnemyShipImageDown;
+				}else if(newDir =='R') {
+					enemyShip.image = EnemyShipImageRight;
+				}else if(newDir =='L') {
+					enemyShip.image = EnemyShipImageLeft;
 				}
+				enemyShip.updateDirection(newDir);
+				for (Block asteroid : asteroids)
+				{
+					if (enemyShip.collision(enemyShip, asteroid))
+					{
+				    	if (enemyShip.direction == 'U') {
+				    		enemyShip.y_position -= enemyShip.velocityY;
+				        }
+				        else if (enemyShip.direction == 'D') {
+					        enemyShip.y_position -= enemyShip.velocityY;
+				        }
+				        else if (enemyShip.direction == 'L') {
+					       	enemyShip.x_position -= enemyShip.velocityX;
+				        }
+				        else if (enemyShip.direction == 'R') {
+					       	enemyShip.x_position -= enemyShip.velocityX;
+				        }
+					}
+				}
+				repaint();
 			}
+		}
+		if (activeMap == bossMap)
+		{
+			bossShip.initiateBattle(playerShip, parent);
+		}
 		repaint();
 	}
 

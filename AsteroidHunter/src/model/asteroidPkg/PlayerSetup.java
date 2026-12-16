@@ -67,6 +67,7 @@ public class PlayerSetup extends JPanel{
         JButton male = new JButton(new ImageIcon(scaledMale));
         male.addActionListener(event ->{
             parent.setSelectedBattleImage("../resources/Battle.png");
+            parent.setGender("Male");
         });
         male.setOpaque(false);
         male.setContentAreaFilled(false);
@@ -75,6 +76,7 @@ public class PlayerSetup extends JPanel{
         JButton female = new JButton(new ImageIcon(scaledFemale));
         female.addActionListener(event ->{
             parent.setSelectedBattleImage("../resources/Battle_Image2.png");
+            parent.setGender("Female");
         });
         female.setOpaque(false);
         female.setContentAreaFilled(false);

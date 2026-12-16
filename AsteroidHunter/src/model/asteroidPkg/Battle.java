@@ -137,7 +137,7 @@ public class Battle extends JPanel{
         JPanel topPanel = new JPanel(new GridLayout(1,2));
         topPanel.setOpaque(false);
         //Player Health Panel
-        JLabel playerName = new JLabel(player.getName());
+        JLabel playerName = new JLabel(player.getName() + " Level: " + player.getLevel());
         playerName.setFont(new Font("Arial",Font.BOLD,24));
         playerName.setForeground(Color.WHITE);
         int maxHealth = player.getStats().get("Health").intValue();
@@ -263,7 +263,7 @@ public class Battle extends JPanel{
             messageLabel.setText("Tactical Withdrawal initiated");
             cancelBattle();
             Timer retreatTimer = trackTimer(new Timer(2000, event -> {
-                player.getStats().put("Health",player.getStats().get("Max Health"));
+                player.getStats().put("Health",player.getStats().get("Health"));
                 parent.showCard("Space");
                 }));
             retreatTimer.setRepeats(false);
@@ -367,7 +367,7 @@ public class Battle extends JPanel{
                     enemyHP.setValue(enemy.getStats().get("Health").intValue());
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
-                        player.getStats().put("Health",player.getStats().get("Max Health"));
+                        player.getStats().put("Health",player.getStats().get("Health"));
                         parent.showCard("Space");
                     }));
                     timerSpace.setRepeats(false);

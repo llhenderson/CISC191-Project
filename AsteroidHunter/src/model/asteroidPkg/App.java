@@ -8,12 +8,17 @@ public class App{
 	private static CardLayout cardLayout;
 	private static JPanel cards;
 	private EnemyCombatant enemy;
+	private EnemyCombatant boss;
 	
 	private PlayerSetup playerSetup;
 	private Battle battle;
+	private Battle bossBattle;
 	private Player player = new Player();
 	private BackgroundFrame backgroundFrame;
+	private String gender;
 	private String selectedBattleImage = "../resources/Battle.png";
+	private String bossBattleMaleImage = "../resources/final-boss-with-male.png";
+	private String bossBattleFemaleImage = "../resources/final-boss-with-female.png";
 	
 	public void playerCreation(String name){
 			Player newPlayer = new Player();
@@ -65,6 +70,16 @@ public class App{
 			
 	}
 
+	public void setGender(String choice)
+	{
+		gender = choice;
+	}
+
+	public String getGender()
+	{
+		return gender;
+	}
+
 	public void startBattle(EnemyCombatant enemy){
 		backgroundFrame.pauseGameLoop();
 		if(battle != null){
@@ -74,15 +89,31 @@ public class App{
 
 		player.resetTurn();
 		battle = new Battle(player,enemy,this);
-		battle.setImage(selectedBattleImage);
+		if (enemy.getName() == "Vaelthas")
+		{
+			if (this.gender == "Male")
+			{
+				battle.setImage(bossBattleMaleImage);
+			}
+			else
+			{
+				battle.setImage(bossBattleFemaleImage);
+			}
+		}
+		else
+		{
+			battle.setImage(selectedBattleImage);
+		}
 		cards.add(battle, "Battle");
 		cards.revalidate();
 		cards.repaint();
 		cardLayout.show(cards,"Battle");
 	}
+
 	public void setSelectedBattleImage(String imagePath) {
 		selectedBattleImage = imagePath;
 	}
+
 	public void showCard(String cardName) {
 		cardLayout.show(cards, cardName);
 		if ("Space".equals(cardName)) {
