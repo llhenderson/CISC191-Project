@@ -31,15 +31,10 @@ public class Battle extends JPanel{
     private boolean active = true;
     private App parent;
     private final List<Timer> pendingTimers = new ArrayList<>();
-    // public boolean isActive() {
-    //     return active;
-    // }
-    // public void setActive() {
-    //     this.active = true;
-    // }
-    // public void setInactive() {
-    //     this.active = false;
-    // 
+    private ImagePanel backgroundPanel;
+    public void setImage(String path){
+        backgroundPanel.setImage(path);
+    }
     public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
         if(player.getStats().get("Health") <= 0){
             messageLabel.setText(enemy.getName() + " has defeated " + player.getName());
@@ -124,7 +119,7 @@ public class Battle extends JPanel{
     setLayout(new BorderLayout());
       //setSize(boardWidth, boardHeight);
 
-        ImagePanel backgroundPanel = new ImagePanel("../resources/Battle.png");
+        backgroundPanel = new ImagePanel("../resources/Battle.png");
         backgroundPanel.setLayout(new BorderLayout());
 
         // Panel for text feed back based on actions

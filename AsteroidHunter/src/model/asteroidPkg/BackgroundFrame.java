@@ -69,7 +69,10 @@ public class BackgroundFrame extends JPanel {
 }
 class ImagePanel extends JPanel {
     private Image image;
-
+    public void setImage(String path) {
+    image = new ImageIcon(path).getImage();
+    repaint();
+}
     public ImagePanel(String imagePath) {
         image = new ImageIcon(imagePath).getImage();
     }
