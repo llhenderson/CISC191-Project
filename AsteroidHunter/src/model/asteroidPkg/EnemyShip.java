@@ -12,7 +12,7 @@ public class EnemyShip extends AsteroidHunterShip
 	public EnemyShip(EnemyCombatant initEnemy, boolean initVisible, Image initImage, int initXPos, int initYPos, int initWidth, int initHeight,App parent)
 	{
 		super(initImage, initXPos, initYPos, initWidth, initHeight);
-		this.enemy= initEnemy;
+		this.enemy = initEnemy;
 		this.visible = initVisible;
 		this.startX = initXPos;
 		this.startY = initYPos;
@@ -81,25 +81,14 @@ public class EnemyShip extends AsteroidHunterShip
 	{
 		this.x_position = startX;
 		this.y_position = startY;
-		// Add velocity?
+		this.velocityX = 0;
+		this.velocityY = 0;
 	}
 
 	public char chasePlayerShip(int map[][], PlayerShip targetShip)
 	{
-		// if (targetShip.isDefeated() == true)
-		// {
-		// 	//this.visible = false;
-		// 	reset();plain 
-		// 	return 'D';
-		// }
-		// if (isDefeated())
-		// {
-		// 	this.visible = false;
-		// 	return 'D';
-		// }
 		if (playerEncounter(targetShip))
 		{
-			//System.out.println("Target encountered");
 			reset();
 			targetShip.reset();
 			parent.setEnemy(this.getEnemies()); 
@@ -108,9 +97,6 @@ public class EnemyShip extends AsteroidHunterShip
 			return 'D';
 		}
 		
-		// return 'D';
-		//this.visible = false;
-		// initiate battle
 		this.visible = true;
 
 		int enemyRow = this.y_position / tileSize;
@@ -130,9 +116,6 @@ public class EnemyShip extends AsteroidHunterShip
 	public boolean isDefeated()
 	{
 		reset();
-		//this.visible = false;
-		// Make enemyShip image disappear from screen
-		// Make enemyShip explode and leave debris or make it explode and fade away
 		return true;
 	}
 }

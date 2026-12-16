@@ -5,8 +5,8 @@ public class AttacksCreation{
     AttacksCreation(){
         //used ChatGPT to generate attacks 
         list_of_attacks.add(new Attacks("Laser Blast",20.0,.3));
-        list_of_attacks.add(new Attacks( "Dagger Slash", 30.0, .2));
-        list_of_attacks.add(new Attacks(  "Grenade Throw", 40.0, .1));
+        list_of_attacks.add(new Attacks("Dagger Slash", 30.0, .2));
+        list_of_attacks.add(new Attacks("Grenade Throw", 40.0, .1));
         list_of_attacks.add(new Attacks("Plasma Burst", 22.0, 0.25));
         list_of_attacks.add(new Attacks("Ion Cannon", 35.0, 0.15));
         list_of_attacks.add(new Attacks("Pulse Rifle", 18.0, 0.35));
@@ -23,6 +23,11 @@ public class AttacksCreation{
         list_of_attacks.add(new Attacks("Phase Strike", 29.0, 0.33));
         list_of_attacks.add(new Attacks("Missile Volley", 48.0, 0.11));
 
+        // List of Boss's Attacks
+        list_of_attacks.add(new Attacks("Nova Burst", 40.0, 0.35));
+        list_of_attacks.add(new Attacks("Dimensional Collapse", 65.0, 0.06));
+        list_of_attacks.add(new Attacks("Cosmic Storm", 47.0, 0.29));
+        list_of_attacks.add(new Attacks("Void Descent", 33.0, 0.25));
     }
 
     public ArrayList<Attacks> getListOfAttacks(){

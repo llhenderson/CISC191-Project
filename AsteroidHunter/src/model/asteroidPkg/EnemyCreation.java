@@ -83,6 +83,22 @@ public class EnemyCreation {
         );
         listOfEnemies.add(thirdEnemyLevel2);
 
+        Boss finalBoss = new Boss("Vaelthas", new ArrayList<Attacks>()
+        {{
+            add(listOfAttacks.get(18));
+            add(listOfAttacks.get(19));
+            add(listOfAttacks.get(20));
+            add(listOfAttacks.get(21));
+        }}, new HashMap<String, Double>()
+        {{
+            put("Health", 90.0);
+            put("Power", 0.98);
+            put("Defense", 0.75);
+            put("level", 10.0);
+            put("Experience", 350.0);
+        }}
+        );
+        listOfEnemies.add(finalBoss);
     }
     public ArrayList<EnemyCombatant> getListOfEnemies(){
         return listOfEnemies;
