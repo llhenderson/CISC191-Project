@@ -1,8 +1,8 @@
 
-import java.util.HashMap;
 import java.awt.Image;
+import java.util.HashMap;
 public class Player extends Characters {
-    //private HashMap<Block, Integer> items;
+    private int defeatedEnemies =0;
     private boolean turnOver = false;
     private HashMap<Image,Integer> item_map; 
     private HashMap<String,Integer> healthItems = new HashMap<>();
@@ -31,7 +31,12 @@ public class Player extends Characters {
             getItems().put(gameItem, 1);
         }
     }
-
+    public int getDefeatedEnemies(){
+        return defeatedEnemies;
+    }
+    public void incrementDefeatedEnemies(){
+        defeatedEnemies+=1;
+    }
     public boolean isDefeated()
     {
         HashMap<String, Double> currentStats = this.getStats();

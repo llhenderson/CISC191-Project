@@ -37,14 +37,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	private JProgressBar shipHealthBar;
 	
 	private App parent;
-	// private JLabel EnemyShipImageUpLabel;
-	// private JLabel EnemyShipImageDownLabel;
-	// private JLabel EnemyShipImageRightLabel;
-	// private JLabel EnemyShipImageLeftLabel;
 	
-	// A : Asteroid
-	// I : Item
-	// E : Enemy Ship
 	private String[] tileMap = {
 			"XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
 	        "X         A        A         A        AX",
@@ -107,11 +100,15 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	EnemyShip enemyShip;
 	Player pilot;
 	BossShip bossShip;
+	boolean bossMapLoaded = false;
 	ArrayList<EnemyCombatant> enemies = new ArrayList<EnemyCombatant>();
 	int[][] convertedMap;
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
-
+	public void setPlayer(Player player){
+		this.pilot = player;
+	}
 	Timer gameLoop;
+	
 	Map(App parent,Player player) {
 			this.parent = parent;
 			this.pilot = player;
@@ -142,7 +139,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 
 			// May need to change location for call to loadMap() to allow it to update based on player movement/actions.
 			activeMap = tileMap;
-			loadMap(activeMap);
+			loadMap(activeMap,pilot);
 
 			gameLoop = new Timer(60, this);
 			gameLoop.start();
@@ -157,12 +154,12 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 		}
 	}
 
-	public void loadMap(String[] tileMap) {
+	public void loadMap(String[] tileMap, Player pilot) {
 		asteroids = new HashSet<Block>();
 		items = new HashSet<Block>();
 		enemyShips = new HashSet<EnemyShip>();
 		barriers = new HashSet<Block>();
-		pilot = new Player();
+		
 		//Blocks for other characters can be added here.
 		convertedMap = new int[columnCount * tileSize][rowCount * tileSize];
 		ArrayList<EnemyCombatant> createdEnemies = new EnemyCreation().getListOfEnemies();
@@ -244,16 +241,17 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	}
     @Override 
 	public void actionPerformed(ActionEvent e) {
+		if(!bossMapLoaded && pilot.getDefeatedEnemies() >= 5){
+			bossMapLoaded = true;
+			activeMap = bossMap;
+			loadMap(activeMap,pilot);
+		}
 		playerShip.move();
 		for (EnemyShip enemyShip : enemyShips)
 			{
-				if(enemyShip.getEnemies().getStats().get("Health") >= 0) 
+				if(enemyShip.getEnemies().getStats().get("Health") > 0) 
 				{
-					// if (enemyShip.playerEncounter(playerShip))
-					// {
-					// 	//initiate battle
-					// 	break;
-					// }
+					
 					char newDir = enemyShip.chasePlayerShip(convertedMap, playerShip);
 					if(newDir =='U') {
 						enemyShip.image = EnemyShipImageUp;

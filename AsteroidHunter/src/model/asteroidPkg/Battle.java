@@ -16,7 +16,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
-import java.util.HashSet;
 
 public class Battle extends JPanel{
     private boolean battle = false;
@@ -35,12 +34,14 @@ public class Battle extends JPanel{
     public void setImage(String path){
         backgroundPanel.setImage(path);
     }
+
     public void endOfBattle(JLabel messageLabel,Player player,EnemyCombatant enemy){
         if(player.getStats().get("Health") <= 0){
             messageLabel.setText(enemy.getName() + " has defeated " + player.getName());
         
         }else{
         messageLabel.setText(player.getName() + " has defeated " + enemy.getName());
+        player.incrementDefeatedEnemies();
 
         boolean levelUp =player.gainExperience(enemy.getExperience());
         
@@ -108,6 +109,7 @@ public class Battle extends JPanel{
         player.resetTurn();
     }
     public Battle(Player player,EnemyCombatant enemy,App parent) {
+    
     this.parent = parent;
     this.player = player;
     playerPower = player.getStats().get("Power");

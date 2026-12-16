@@ -67,6 +67,7 @@ public class PlayerSetup extends JPanel{
         JButton male = new JButton(new ImageIcon(scaledMale));
         male.addActionListener(event ->{
             parent.setSelectedBattleImage("../resources/Battle.png");
+            parent.setGender("Male");
         });
         male.setOpaque(false);
         male.setContentAreaFilled(false);
@@ -93,6 +94,7 @@ submit.setFocusPainted(false);
 submit.setPreferredSize(new Dimension(180, 50));
         submit.addActionListener(e-> {
             parent.playerCreation(nameField.getText());
+            
             parent.showCard("Space");
         });
         namePanel.add(nameLabel);

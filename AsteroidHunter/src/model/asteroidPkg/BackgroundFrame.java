@@ -12,7 +12,12 @@ public class BackgroundFrame extends JPanel {
     private Player player;
     private App parent;
     private Map gamePanel;
+    public void setPlayer(Player player){
+        this.player = player;
+        gamePanel.setPlayer(player);
+    }
     public BackgroundFrame(String path,boolean battle, Player player,App parent) {
+
         this.player = player;
         this.parent = parent;
        // setSize(boardWidth, boardHeight);
