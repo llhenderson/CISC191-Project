@@ -370,28 +370,15 @@ public class Battle extends JPanel{
                     endOfBattle(messageLabel, player, enemy);
                     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
                         player.getStats().put("Health",player.getStats().get("Health"));
+                        if(enemy.getName() == "Vaelthas" && enemy.getStats().get("Health") <= 0){
+                            parent.showCard("Victory");
+                        }else{
                         parent.showCard("Space");
+                        }
                     }));
                     timerSpace.setRepeats(false);
                     startTrackedTimer(timerSpace);
 
-                // } else if(player.getStats().get("Health") <= 0){
-                //      //Cleanup
-                //     playerPower = 0;
-                //     playerDefense = 0;
-                //     playerCritProbability = 0;
-                //     enemyPower = 0;
-                //     enemyDefense = 0;
-                //     enemyCritProbability = 0;
-                //     active = true;
-
-                //     endOfBattle(messageLabel,player,enemy);
-
-                //     Timer timerSpace = trackTimer(new Timer(4000, event2 -> {
-                //         parent.showCard("Space");
-                //     }));
-                //     timerSpace.setRepeats(false);
-                //     startTrackedTimer(timerSpace);
                 }
                 
                 

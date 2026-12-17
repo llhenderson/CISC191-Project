@@ -12,6 +12,7 @@ public class App{
 	
 	private PlayerSetup playerSetup;
 	private Battle battle;
+	private Victory victory;
 	private Battle bossBattle;
 	private Player player = new Player();
 	private BackgroundFrame backgroundFrame;
@@ -61,11 +62,13 @@ public class App{
 	
 			backgroundFrame = new BackgroundFrame("../resources/Space.png",false,player,this);
 			battle = new Battle(player,enemy,this);
+			victory = new Victory();
 		
 		playerSetup = new PlayerSetup(this);
             cards.add(battle, "Battle");
 			cards.add(backgroundFrame, "Space");
 			cards.add(playerSetup,"Setup");
+			cards.add(victory,"Victory");
             //cards.add(backgroundFrame, "Space");
 			frame.add(cards);
 
