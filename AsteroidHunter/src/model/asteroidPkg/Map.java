@@ -108,6 +108,7 @@ public class Map extends JPanel implements ActionListener, KeyListener {
 	//Need to create Hashsets for PlayerShip, EnemyShip, and Items.
 	public void setPlayer(Player player){
 		this.pilot = player;
+		this.playerShip.setPlayer(player);
 	}
 	Timer gameLoop;
 	

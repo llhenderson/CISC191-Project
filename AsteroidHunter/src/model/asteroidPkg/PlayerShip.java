@@ -35,7 +35,9 @@ public class PlayerShip extends AsteroidHunterShip
 	{
 		return this.defeated;
 	}
-	
+	public void setPlayer(Player player){
+		this.player = player;
+	}
 	public void move()
 	{
 		this.x_position += this.velocityX;
@@ -125,9 +127,12 @@ public class PlayerShip extends AsteroidHunterShip
 		for (Block healthItem : healthItems) 
 		{
 			if (collision(this, healthItem))
-			{
+			{	
+				
 				itemCollected = healthItem;
 				this.addItem(itemCollected);
+				player.pickupItem(healthItem);
+				
 			}
 		}
 		healthItems.remove(itemCollected);

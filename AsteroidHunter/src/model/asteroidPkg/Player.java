@@ -20,11 +20,11 @@ public class Player extends Characters {
     }
     
     public void pickupItem(Block gameItem){
-        // if(getHealthItems().containsKey("Health Item")){
-        //     getHealthItems().put("Health Item", getHealthItems().get("Health Item") + 1);
-        // } else {
-        //     getHealthItems().put("Health Item", 1);
-        // }
+        if(getHealthItems().containsKey("Health Item")){
+            getHealthItems().put("Health Item", getHealthItems().get("Health Item") + 1);
+        } else {
+            getHealthItems().put("Health Item", 1);
+        }
         if(getItems().containsKey(gameItem)){
             getItems().put(gameItem, getItems().get(gameItem) + 1);
         } else {
